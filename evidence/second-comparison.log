@@ -1,0 +1,7 @@
+Exporting Comparison -- Ruzsa.adjacent_comparison Ruzsa.adjacent_of_uniform
+bytes 21845165 SHA-256 d656e693f80ef32f567ed7a519fc6023609041a386803f1cf7d31cb755cc2f29
+2977 theorem records, 3 axiom records, 0 native facts. All targets found.
+Identical SHA-256 to export-comparison.log
+Rechecking with lean4lean --import
+checked 5151 declarations
+PASS comparison lean4lean 3.5 seconds

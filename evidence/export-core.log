@@ -1,0 +1,6 @@
+Exporting Applications Example -- Ruzsa.uniform_60_set_of_gap Ruzsa.finite_60_set Ruzsa.Example.attained Ruzsa.adjacent_45_of_gap Ruzsa.uniform_60_of_dusart
+bytes 223171604 SHA-256 7d79f007da888fdcd7218fe3bc1b10c548b6b989a4cb7ec566eef88798125284
+25094 theorem records, 58 axiom records, 55 native facts. All targets found.
+Rechecking with leanchecker-paranoid --from-export
+Lean default kernel accepts the solution
+PASS core leanchecker-paranoid 71.9 seconds

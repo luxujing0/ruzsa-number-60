@@ -1,0 +1,5 @@
+75 parameter bands covered modulo 18
+prime chain: 3299 409999 primes: 34152
+minimum overlap numerator: 176593275
+intervals: 2375491 covered: 100000001 457435927 needed through: 457429345
+PASS

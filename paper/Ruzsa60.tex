@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{source}{HTML}{075C61}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=source]{hyperref}
+\hypersetup{pdftitle={Erdős–Turán in Finite Cyclic Groups — A Uniform Upper Bound of 60 for Ruzsa Numbers},pdfauthor={Xujing Lu},
+pdfsubject={Additive bases in finite cyclic groups},pdfkeywords={Erdős–Turán, Ruzsa number, additive basis, representation function}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Ruzsa numbers of cyclic groups}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.6pt plus .6pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.13}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ET}{Erd\H{o}s--Tur\'an}
+\newcommand{\casehead}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries \ET{} in Finite Cyclic Groups\par}
+\vspace{5pt}
+{\large\bfseries A Uniform Upper Bound of 60 for Ruzsa Numbers\par}
+\vspace{9pt}
+{\large Xujing Lu\par}
+\vspace{3pt}
+{\small Preprint \enspace $\cdot$ \enspace December 2026 \enspace $\cdot$ \enspace
+\href{https://github.com/luxujing0/ruzsa-number-60/releases/tag/v1.0.0}{Proof files and code (v1.0.0)}\par}
+\end{center}
+\begin{abstract}
+For every positive integer $m$ we construct a subset of $\Z/m\Z$ in
+which each residue has between one and $60$ ordered representations
+as a sum of two elements. Thus the Ruzsa number $R_m$ is at most $60$.
+For $m>10^8$ we project four families of lattice points directly to
+$\Z/m\Z$. Complementary quadratic characters give coverage, a translation
+of the parabolas restricts carries, and a half-period shift limits the
+overlap of vertical intervals. A subdivision into 470 triangles certifies
+the resulting multiplicity bound. For smaller moduli, we give explicit
+sets of integers that work on intervals of moduli. The proof is accompanied
+by Lean code and a second implementation of the finite checks.
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.} 11B13, 11B34.\\
+\textit{Keywords.} Additive basis, cyclic group, representation function, Ruzsa number.
+
+\section{Introduction}
+Write $\Z_m=\Z/m\Z$. For $A\subseteq\Z_m$, define
+\[
+ r_A(t)=\#\{(a,b)\in A^2:a+b=t\},\qquad
+ R_m=\min_{A+A=\Z_m}\ \max_{t\in\Z_m}r_A(t).
+\]
+We count ordered pairs, including the diagonal. Our main result is the following.
+\begin{theorem}\label{thm:main}
+For each integer $m\ge1$ there is a set $A\subseteq\Z_m$ such that
+\[
+                  1\le r_A(t)\le60 \qquad (t\in\Z_m).
+\]
+In particular, $\sup_{m\ge1}R_m\le60$.
+\end{theorem}
+
+The existence of a uniform bound is implicit in Ruzsa's construction
+of an asymptotic basis with bounded mean square representation
+function~\cite{ruzsa}. Chen~\cite{chen} obtained the explicit bound $288$.
+Ding and Zhao~\cite{dz} reduced it to $192$, and Ding, Sun and
+Zhao~\cite{dsz} obtained $128$ by working modulo $8p^2$.
+Recent public manuscripts give bounds of $96$ and $88$~\cite{octopus}
+and $82$~\cite{kuwahara}. The latter also gives $80$ for
+$m\ge 12\cdot10^{288}$. All these comparisons use the ordered
+representation function above. For comparison in the other direction,
+S\'andor and Yang~\cite{sy} proved $R_m\ge6$ for all sufficiently large $m$.
+Ding, Li, Li, Niu and Zhao~\cite[Conjecture~2.3]{dllnz} conjecture that
+$R_m=6$ for every $m\ge40$.
+
+Theorem~\ref{thm:main} also gives
+\[
+                   |R_{m+1}-R_m|\le45\qquad (m\ge1).
+\]
+Indeed, if $u$ and $v$ are the larger and the smaller of $R_m$ and
+$R_{m+1}$, respectively, then $u\le4v$ by~\cite[Lemma~3.2]{dllnz}.
+Hence $u-v\le3u/4\le45$. This is the same argument used
+in~\cite{octopus} to obtain $72$ from $96$.
+
+The \ET{} conjecture~\cite{et} concerns a single set of nonnegative integers
+that represents every sufficiently large integer. It predicts unbounded
+representation counts for that set. Here $A$ can vary with $m$, and a
+congruence permits sums differing by a multiple of $m$. Theorem~\ref{thm:main}
+does not settle the conjecture.
+
+\subsection*{Strategy}
+One way to bound $R_m$ is to construct a basis at a convenient modulus
+and then transfer it to $m$. Each residue of the target group can then
+receive contributions from several sums in the first construction.
+We instead choose the lattice and the allowed heights together for
+each $m$. This lets us count those contributions jointly.
+
+The four parabolas, the digit sets and the two complementary pairs of
+discriminants come from a private report on the modulus $9p^2$~\cite{report}.
+We prove all properties we use. The asymmetric lengths in~\cite{octopus}
+and the deleted middle and shift in~\cite{kuwahara} motivate the choice
+of windows. In the projection below, adjacent digits give heights that
+differ by half a period modulo one. A common translation of the parabolas
+also prevents two roots of a mixed quadratic from using the same specified
+carry near a digit boundary. We use both restrictions in the count for
+each lift of the target.
+
+Let $p$ be an odd prime, $n$ its least positive quadratic nonresidue,
+and $N=\max(5,n)$. Call $p$ \emph{eligible} if $264N\le p-4$.
+For integers $0\le d\le16$ and $V$, put
+\[
+ Q=9p-d,\qquad g=\frac{V+1/2}{p},\qquad H=Qg-\frac mp.
+\]
+We use either row of the following table, which also determines $\gamma$.
+\begin{equation}\label{eq:region}
+\begin{array}{c|ccc}
+  &g&\gamma&H\\ \hline
+ \mathrm{A}&[14/3,19/4]&[1/2,3/2]&(g-1)/2+2\gamma\\[2pt]
+ \mathrm{B}&[24/5,5]&[11/10,3/2]&7/2-g/3+2\gamma
+\end{array}
+\end{equation}
+\begin{proposition}\label{prop:local}
+If $m\ge1$ admits an eligible prime $p$ and parameters satisfying
+\eqref{eq:region}, then $R_m\le60$.
+\end{proposition}
+Sections~\ref{sec:set}--\ref{sec:cert} prove Proposition~\ref{prop:local}.
+Section~\ref{sec:prime} supplies the parameters for $m>10^8$.
+Section~\ref{sec:small} treats the remaining moduli by an independent
+finite construction.
+
+\section{The projected set}\label{sec:set}
+Throughout Sections~\ref{sec:set}--\ref{sec:cert} fix $m,p,d,V,\gamma$
+as in Proposition~\ref{prop:local}. In particular $p\ge1324$.
+Write $\chi$ for the quadratic character of $\F_p$, with $\chi(0)=0$.
+We first record $n\le\sqrt p+1$. Otherwise $q=\lceil p/n\rceil<n$
+and $1\le nq-p<n$. Here $n<p$ and $n$ does not divide $p$. Both $q$ and $nq-p$ are quadratic residues,
+contrary to $\chi(nq-p)=\chi(n)\chi(q)=-1$.
+
+Choose one of the following arithmetic progressions.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Progression before possible reversal\\
+\midrule
+$n\ge5$ & $(n,n-1,n-2,n-3)$\\
+$n=3$, or $n=2$ with $\chi(3)=1$ & $(1,2,3,4)$\\
+$\chi(2)=\chi(3)=\chi(5)=-1$ & $(5,4,3,2)$\\
+$\chi(2)=\chi(3)=-1,\ \chi(5)=1$ & $(4,1,-2,-5)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $4$ is a square, the cases exhaust all possibilities.
+The character of the product of the four entries is $-1$ in each
+case. Reverse the progression if necessary to obtain
+\[
+ a_i=a_0+i\Delta,\qquad
+ \chi(a_0a_2)=-1,\qquad \chi(a_1a_3)=1.
+\]
+All $|a_i|\le N$. None of the entries or their pairwise sums, including
+$2a_i$, vanishes modulo $p$. Indeed the integer sums in the table are
+nonzero and have absolute value at most $2N<p$. Define $b$ and $f_i$
+in $\F_p$ by
+\[
+ 2a_0b=\left\lfloor\frac{p+1}{4}\right\rfloor,\qquad
+ f_i(x)=\frac{(x-bi)^2}{a_i},\quad 0\le i\le3 .
+\]
+The horizontal digits and the vertical widths are
+\begin{gather*}
+ E_0=\{0,1,2\},\quad E_1=\{4,5,6\},\quad
+ E_2=\{8,11\},\quad E_3=\{12,15\},\\
+ L_0=3,\qquad L_1=1+g/2,\qquad L_2=L_3=g-1,\qquad
+ \xi=1/(48p).
+\end{gather*}
+Put $F_i=(-L_i/2,L_i/2)$. For $i=0,1$ take $J_i=F_i$. For $i=2,3$
+let $J_i$ be the union of the two open subintervals of length one at
+the ends of $F_i$.
+For each type $i$ take all integer points $(x,y)$ satisfying
+\begin{equation}\label{eq:points}
+ \begin{gathered}
+ x=x_0+pe,\qquad 0\le x_0<p,\qquad e\in E_i,\qquad y\equiv f_i(x_0)\pmod p,\\
+ S=\frac{y+x/2}{p}\in \xi+i\gamma+J_i .
+ \end{gathered}
+\end{equation}
+The set $A$ consists of the distinct images under the map
+$\phi(x,y)=y-Vx\bmod m$.
+The types are labels for counting. Several labelled points may give the
+same residue.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{domains.pdf}
+\caption{Allowed digit intervals and vertical windows at the illustrative
+real parameters $g=4.9$ and $\gamma=1.2$. The vertical axis has origin $\xi$. The numbers inside
+the rectangles indicate the types.}\label{fig:windows}
+\end{figure}
+
+No available height hits an endpoint. In row A, $8p\gamma$ is integral,
+and in row B, $12p\gamma$ is integral. Multiplying \eqref{eq:points} by
+$48p$ makes the possible heights even and every window endpoint odd,
+including the endpoints of the deleted intervals.
+
+\section{Coverage}\label{sec:cover}
+The map $\phi$ is onto. Its kernel has basis $(Q,VQ-m),(1,V)$,
+since subtracting $Q$ copies of the second vector from the first gives
+$(0,-m)$. For a lift $(X,Y)$ of a target residue put
+$T=(Y+X/2)/p-2\xi$. All lifts of the same target in these coordinates are
+\begin{equation}\label{eq:lifts}
+ X'=X+hQ+z,\qquad T'=T+hH+zg,\qquad h,z\in\Z.
+\end{equation}
+The corresponding ordinate is $Y'=p(T'+2\xi)-X'/2$.
+
+\begin{lemma}\label{lem:roots}
+For fixed $X',Y'$ write $X'=c+p\varepsilon$, $0\le c<p$.
+Let $N_{ij}$ count the solutions $x_0\in\F_p$ of
+$f_i(x_0)+f_j(c-x_0)=Y'$. Then $N_{ij}\le2$ and
+\begin{equation}\label{eq:roots}
+                  N_{02}+N_{11}=N_{03}+N_{12}=2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $k=i+j$. Completing the square gives
+\[
+ N_{ij}=1+\chi\left(a_i a_j\big((a_i+a_j)Y'-(c-bk)^2\big)\right).
+\]
+Indeed the square on the left of the transformed equation is
+$((a_i+a_j)(x_0-bi)-a_i(c-bk))^2$, with nonzero linear coefficient.
+Within each of the two pairs in \eqref{eq:roots} the sums $a_i+a_j$
+agree and the products $a_i a_j$ have opposite characters.
+The formula includes the case when both discriminants vanish.
+\end{proof}
+
+\begin{lemma}\label{lem:cover}
+Every residue modulo $m$ is represented by two elements of $A$.
+\end{lemma}
+\begin{proof}
+For each integer $z$, choose the unique $h$ in \eqref{eq:lifts} giving
+$9p\le X'<9p+Q$. Set $k=2$ if $X'<13p$, and $k=3$ otherwise.
+Increasing $z$ by one increases $T'-k\gamma$ by $g$ except at a change
+of type sum. At the transition $2\to3$ the increment is $g-\gamma$,
+and at a wrap from $3$ to $2$ it is $g-H+\gamma$. These quantities
+lie in $[1/2,g]$ by \eqref{eq:region}. The sequence is unbounded in both
+directions. At one of the two terms bracketing zero we have
+$|T'-k\gamma|\le g/2$.
+
+For this lift choose a root in the corresponding complementary pair
+by Lemma~\ref{lem:roots}. Denote the two low digits by $x_0,x'_0$,
+using representatives in $[0,p)$. Their carry $q$ satisfies
+\[
+ x_0+x'_0=c+pq,\qquad q\in\{0,1\},\qquad e+e'=\varepsilon-q.
+\]
+The two intersections $(E_0+E_2)\cap(E_1+E_1)$ and
+$(E_0+E_3)\cap(E_1+E_2)$ are the integer intervals $[8,12]$ and
+$[12,17]$. They allow either carry for $\varepsilon=9,\ldots,12$
+and $\varepsilon=13,\ldots,17$, respectively.
+
+It remains to choose the heights. Order the two types so that the first has a full window.
+Write $a=L_i/2$, $c_1=L_j/2$ and $D=T'-k\gamma$. The first centred
+height $s=S-\xi-i\gamma$ runs through a translate of $\Z$ before imposing
+the windows, and the
+second centred height is $D-s$. We have
+\[
+ a,c_1\ge3/2,\qquad c_1\le2,\qquad |D|\le a+c_1-1.
+\]
+Reflect both centred heights and their translates of $\Z$ if needed
+to suppose $D\ge0$. Choose $s$ in the
+open unit interval $(D-c_1,D-c_1+1)$. Its endpoints would force the
+second height to be at a window endpoint or an integer translate of
+one, excluded by the parity observation in Section~\ref{sec:set}.
+Then $s<a$ and $D-s$ lies in the upper end of the second window.
+Parity excludes $s=-a$. If $s<-a$, replace $s$ by $s+3$.
+We have $s+3>3-c_1\ge1>-a$ and
+$s+3<3-a\le a$. Also
+$D-s-3>a-3\ge-3/2\ge-c_1$, while
+$D-s-3<c_1-3\le1-c_1$.
+Thus the second height now lies in the lower end. Its ordinate has the
+required residue modulo $p$ by subtraction from $Y'$.
+\end{proof}
+\input{Counting}
+\input{Parameters}
+\input{Verification}
+\end{document}
+

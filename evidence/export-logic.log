@@ -1,0 +1,6 @@
+Exporting Dusart -- Ruzsa.uniform_60_of_checks Ruzsa.finite_60_of_checks Ruzsa.uniform_60_of_checks_and_dusart
+bytes 220650959 SHA-256 df00d87d8e99bf90be8e042b1c419a74175c7fc30d426a24456fad617bb6bd24
+24904 theorem records, 3 axiom records, 0 native facts. All targets found.
+Rechecking with leanchecker-paranoid --from-export
+Lean default kernel accepts the solution
+PASS logic leanchecker-paranoid 62.0 seconds

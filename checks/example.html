@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>When the count reaches 60</title>
+<style>
+:root{--ink:#142f33;--soft:#486166;--line:#cedbd8;--teal:#00645f;--paper:#fff;--bg:#f4f7f5;--tint:#e6f3ee;--hot:#f5e4c4;--mark:#834710;--grid:#f0f4f1;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:24px 30px 46px}
+header,.row,.wrap,.stats,.buttons{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.13em;color:var(--teal);text-transform:uppercase}
+h1,h2,p{margin:0}h1{font:600 clamp(29px,4.6vw,44px)/1.2 Georgia,"Songti SC","SimSun",serif;letter-spacing:-.015em;margin:26px 0 10px}
+h2{font-size:19px;line-height:1.4}p{color:var(--soft)}i{font-family:Georgia,serif}
+button,input{font:inherit;color:inherit;border-radius:7px;border:1px solid #aebfbb;background:var(--paper);padding:7px 13px}
+button{cursor:pointer;font-size:14px;font-weight:600}button:hover{border-color:var(--teal);color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c67a16;outline-offset:3px}
+#go,#go:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.row{justify-content:space-between;flex-wrap:wrap}.wrap,.buttons{flex-wrap:wrap}
+form{margin:24px 0 0;border-bottom:1px solid var(--line);padding:0 0 20px}
+input{width:153px;font-size:18px;min-width:0;line-height:1.2}
+.buttons{gap:8px}.buttons button{font-size:13px;padding:7px 10px}
+#error{color:var(--mark);font-weight:600;margin-top:8px}#error:empty{display:none}
+.stats{padding:24px 0;gap:0;align-items:stretch}.stats>div{flex:1;padding-left:24px;border-left:1px solid var(--line)}
+.stats>div:first-child{padding-left:0;border:none}
+.stats strong{display:block;font:600 clamp(30px,5vw,44px)/1.2 Georgia,serif;margin-bottom:4px}
+.stats>div:first-child strong{color:var(--teal)}.stats span{font-weight:500;font-size:14px;color:var(--soft)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:22px 24px;margin-bottom:18px}
+section p{font-size:14px;margin:8px 0}
+.matrix{display:grid;grid-template-columns:45px repeat(9,minmax(0,1fr));gap:5px;align-items:stretch;max-width:100%;margin:10px 0 16px}
+.axis,.cell{display:flex;align-items:center;justify-content:center}
+.axis{font-size:13px;color:var(--soft);font-weight:600}
+.cell{padding:9px 2px;border-radius:5px;min-height:45px;font-size:15px;text-align:center;line-height:1.35}
+.cell.dim{background:var(--grid);color:#7a8d88;font-size:12px}
+.cell.used{background:var(--teal);color:white;font-weight:650}
+.cell.loose{background:var(--hot);color:var(--mark);font-weight:650}
+.caption{background:var(--tint);color:var(--teal);padding:10px 14px;font-size:14px;border-radius:6px;margin:0}
+.tablewrap{max-height:340px;overflow:auto;margin-top:14px;border-bottom:1px solid var(--line)}
+table{border-collapse:separate;border-spacing:0;font-size:14px;width:100%;text-align:right;white-space:nowrap}
+th,td{padding:8px 11px;border-top:1px solid var(--line)}
+th{background:var(--grid);color:var(--soft);position:sticky;top:0}
+tr:hover td{background:var(--tint)}
+summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:15px}
+details{margin:18px 0;border-bottom:1px solid var(--line);padding:3px 0 16px}
+details p,footer p{font-size:14px;margin:7px 0}
+#context{max-width:880px}.num{font-weight:600;color:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:660px){main{padding:14px 13px 32px}section{padding:16px 12px}.stats>div{padding-left:10px}.stats span{font-size:12px}
+.stats{padding:17px 0}.matrix{grid-template-columns:24px repeat(9,minmax(0,1fr));gap:3px}
+.axis{font-size:11px}.cell{font-size:12px;min-height:39px;padding:3px 0;flex-direction:column}
+.cell small{display:none}.cell.used span:before,.cell.loose span:before{content:"≤ ";font-size:10px}
+.eyebrow{font-size:10px}.buttons{gap:5px}th,td{padding:6px 5px;font-size:12px}header{gap:5px}
+.wrap{gap:7px}input{width:126px;font-size:16px}#go{padding:7px 9px}form{margin-top:17px}.row{gap:9px}}
+</style>
+<main>
+<header><span class="eyebrow" data-en="Cyclic additive bases   /   §9.1" data-zh="有限循环群加法基   /   论文 §9.1"></span><button id="lang" type="button">中文</button></header>
+<h1 data-en="When the count reaches 60" data-zh="为什么恰好有 60 种表示"></h1>
+<p id="context" data-en="Fix the modulus at 119,746,461. This page constructs 44,973 labelled points, projects them onto 44,969 distinct residues and counts sums at any target you choose." data-zh="固定模数 119,746,461。页面按论文的构造生成 44,973 个带标签的点，投影去重后得到 44,969 个余数。输入任意目标余数，就能查看这个集合里有哪些数对相加得到它。"></p>
+<form id="form">
+<div class="row"><div class="wrap"><label for="target" data-en="Target t" data-zh="目标余数 t"></label>
+<input id="target" value="19076647" inputmode="numeric" maxlength="9" autocomplete="off" aria-describedby="error"><button id="go" data-en="Count pairs" data-zh="计算"></button></div>
+<div class="buttons"><button type="button" data-t="19076647" data-en="60 representations" data-zh="60 种表示"></button>
+<button type="button" data-t="67070826" data-en="2 representations" data-zh="2 种表示"></button>
+<button type="button" data-t="69924094" data-en="Repeated images" data-zh="投影去重"></button>
+<button type="button" id="diagonal" data-en="A diagonal pair" data-zh="含对角线的例子"></button>
+</div></div><p role="alert" id="error"></p>
+</form>
+<div id="results" aria-live="polite">
+<div class="stats">
+<div><strong id="actual"></strong><span data-en="Ordered residue pairs" data-zh="有序余数对"></span></div>
+<div><strong id="labels"></strong><span data-en="Ordered label pairs" data-zh="有序标签对"></span></div>
+<div><strong id="upper"></strong><span data-en="Sum of upper bounds" data-zh="各项上限之和"></span></div>
+</div>
+<section>
+<h2 data-en="Where the 45 terms come from" data-zh="45 项上限从哪里来"></h2>
+<p data-en="A sum modulo m can come from different integer sums in the plane. The proof puts each label pair into one of 45 positions. Rows give h and columns give z. Each active cell shows the count followed by its upper bound. A dash means both are zero." data-zh="同一个余数可以来自平面上不同的整数和。证明把每个标签对归入 45 个位置中的一个，行是 h，列是 z。每格先列实际标签对数，再列这一项的上限。横线表示两者都为零。"></p>
+<div id="matrix" class="matrix"></div>
+<p id="explain" class="caption"></p>
+</section>
+<section><h2 id="pairtitle"></h2>
+<p id="note"></p>
+<div class="tablewrap" tabindex="0"><table>
+<thead><tr><th>#</th><th><i>a</i></th><th><i>b</i></th><th><i>a + b</i></th><th data-en="Weight" data-zh="贡献"></th></tr></thead>
+<tbody id="pairs"></tbody></table></div>
+</section>
+<details><summary data-en="Construction and exact integer calculations" data-zh="构造参数与整数计算"></summary>
+<p data-en="The four coefficients are 2, 3, 4, 5. Use p = 1,637, d = 4, V = 8,130, b = 1,330. All window coordinates are multiplied by 48p to avoid rounding. The page enumerates points using the congruence in §2 and evaluates the 45 bounds separately using §§4–6." data-zh="四个系数为 2、3、4、5。取 p = 1,637，d = 4，V = 8,130，b = 1,330。把所有高度坐标乘以 48p，就能用整数比较端点。页面按第 2 节的同余式枚举点，另按第 4 至 6 节的公式独立计算 45 项上限。"></p>
+<p id="coords"></p>
+</details></div>
+<footer><p data-en="This example shows that one constructed basis reaches 60. Another basis at the same modulus could do better. The proof for every positive modulus is in the paper and Lean files. The Erdős–Turán problem for integers remains open." data-zh="这里验证的是一组具体构造确实能达到 60，同一模数下仍可能有更好的集合。所有正整数模数的统一证明见英文稿和 Lean 文件。自然数上的 Erdős–Turán 猜想仍未解决。"></p></footer>
+<noscript>Enable JavaScript to evaluate the example locally. 请启用 JavaScript 来计算这个例子。</noscript>
+</main>
+<script>
+"use strict";
+const M=119746461,p=1637,d=4,V=8130,b=1330,Q=9*p-d;
+const P=48*p,G=24*(2*V+1),J=111700,H=Q*G-48*M;
+const digits=[[0,1,2],[4,5,6],[8,11],[12,15]],L=[3*P,P+G/2,G-P,G-P];
+const mod=(x,n)=>((x%n)+n)%n, fmt=x=>x.toLocaleString("en-US");
+const $=id=>document.getElementById(id);
+let zh=document.documentElement.lang.startsWith("zh"),target=19076647;
+const say=(a,c)=>zh?c:a;
+function requireTrue(ok){if(!ok)throw Error("Arithmetic consistency check failed");}
+function construct(){
+  const basis=new Map(); let count=0;
+  for(let i=0;i<4;i++){
+    let inv=1;while((inv*(i+2))%p!==1)inv++;
+    for(let x0=0;x0<p;x0++){
+      const y0=mod(inv*(x0-b*i)**2,p);
+      for(const e of digits[i]){
+        const x=x0+p*e, center=1+i*J-24*x;
+        const min=Math.floor((center-L[i]/2-48*y0)/P)+1;
+        const max=Math.floor((center+L[i]/2-1-48*y0)/P);
+        for(let k=min;k<=max;k++){
+          const y=y0+k*p,a=mod(y-V*x,M);
+          if(i>=2&&Math.abs(48*y-center)<=L[i]/2-P)continue;
+          requireTrue(Math.abs(48*y-center)<L[i]/2);
+          if(!basis.has(a))basis.set(a,[]);
+          basis.get(a).push([x,y]);count++;
+        }
+      }
+    }
+  }
+  requireTrue(count===44973&&basis.size===44969);
+  return basis;
+}
+function vertical(i,j,n,v){
+  if(n===0)return 0;
+  let c=0;
+  if(j<2){
+    const w=Math.min(L[i],L[j],(L[i]+L[j])/2-v);
+    for(let k=0;k<=3;k++){
+      if(w>k*P)c+=1+Number(n===3);
+      if(n>=2&&w>k*P+P/2)c++;
+    }
+  }else if(i<2){
+    c=Number(v<(L[i]+L[j])/2)+Number(v<P+(L[i]-L[j])/2);
+  }else{
+    const D=G-2*P,delta=5*P-G,mu=Math.min(delta,P/2-delta);
+    const limits=n===1?[P,P-delta]:[P,P-mu,P/2,P/2-mu];
+    c=limits.filter(bound=>v<bound).length;
+    for(let k=0;k<n;k++)if(Math.abs(v-D)<P-k*P/2)c++;
+  }
+  return c;
+}
+function score(e,r,T,h,z){
+  const s=r-h*d+z,u=e+9*h-Number(s<0);
+  function weight(i,j){
+    const v=Math.abs(T+h*H+z*G-(i+j)*J);
+    const part=q=>vertical(i,j,digits[i].filter(a=>digits[j].includes(u-q-a)).length,v);
+    const x=part(0),y=part(1),w=Math.max(x,y);
+    if(i===j)return 2*w;
+    return 2*(w+(s>=0&&s<=33?y:s>=-33&&s<0?x:w));
+  }
+  return weight(0,0)+weight(0,1)+weight(1,3)+weight(2,2)+weight(2,3)+weight(3,3)
+    +Math.max(weight(0,2),weight(1,1))+Math.max(weight(0,3),weight(1,2));
+}
+function evaluate(t){
+  const k=mod(-t,M),X=Math.ceil((48*k+2)/G),Y=V*X-k;
+  const T=48*Y+24*X-2,e=Math.floor((2*X+p)/(2*p)),r=X-e*p;
+  const items=[],cells=[];
+  let count=0,total=0,upper=0;
+  for(let h=-1;h<=3;h++)for(let z=-5;z<=3;z++){
+    const cap=score(e,r,T,h,z);
+    cells.push({h,z,cap,n:0});upper+=cap;
+  }
+  for(const [a,A] of basis){
+    const y=mod(t-a,M),B=basis.get(y);if(!B)continue;
+    count++;if(a<=y)items.push([a,y,a===y?1:2]);
+    for(const u of A)for(const w of B){
+      const dx=u[0]+w[0]-X,h=(V*dx-(u[1]+w[1]-Y))/M,z=dx-h*Q;
+      requireTrue(Number.isInteger(h)&&h>=-1&&h<=3&&z>=-5&&z<=3);
+      cells[(h+1)*9+z+5].n++;total++;
+    }
+  }
+  items.sort((a,b)=>a[0]-b[0]);
+  requireTrue(items.reduce((s,a)=>s+a[2],0)===count&&1<=count&&count<=total&&
+    total<=upper&&upper<=60&&cells.every(c=>c.n<=c.cap));
+  return {t,count,total,upper,items,cells,X,Y,T,e,r};
+}
+function render(v){
+  const {t,count,total,upper,items,cells,X,Y,T,e,r}=v;
+  $("actual").textContent=count;$("labels").textContent=total;$("upper").textContent=upper;
+  const axis=q=>'<div class="axis">'+q+'</div>';
+  let grid=axis("h∖z");
+  for(let z=-5;z<=3;z++)grid+=axis(z);
+  for(const {h,z,n,cap} of cells){
+    if(z===-5)grid+=axis(h);
+    const status=cap===0?"dim":n===cap?"used":"loose";
+    grid+='<div class="cell '+status+'" title="h = '+h+', z = '+z+'">'+
+      (cap?n+'<small>&nbsp;≤&nbsp;</small><span>'+cap+'</span>':"–")+'</div>';
+  }
+  $("matrix").innerHTML=grid;
+  const sum=cells.filter(q=>q.cap).map(q=>q.cap).join(" + ");
+  $("explain").textContent=say("At t = ","当 t = ")+fmt(t)+say(", the bounds sum to "," 时，各项上限相加为 ")+sum+" = "+upper+
+    (count===upper?say(". The actual count attains this bound.","。实际表示数恰好达到这一上限。"):
+     count<total?say(". The "+total+" ordered label pairs give "+count+" distinct ordered residue pairs after projection.",
+     "。"+total+" 个有序标签对投影后，去重得到 "+count+" 个不同的有序余数对。"):
+     say(". The actual count is "+count+".","。实际表示数为 "+count+"。"));
+  $("pairtitle").textContent=say("Unordered pairs at this target ("+items.length+")","这个余数对应的 "+items.length+" 个无序数对");
+  $("note").textContent=say("Each row satisfies (a + b) mod 119,746,461 = ","每一行都满足 (a + b) mod 119,746,461 = ")+fmt(t)+
+   say(". Swapping distinct entries gives a second ordered pair. Equal entries count once.","。两个数不同时，交换顺序可以再算一次。两个数相同时只算一次。");
+  $("pairs").innerHTML=items.map(([a,c,w],i)=>"<tr><td>"+(i+1)+"</td><td>"+fmt(a)+"</td><td>"+fmt(c)+"</td><td>"+fmt(a+c)+"</td><td>"+w+"</td></tr>").join("");
+  document.querySelector(".tablewrap").scrollTop=0;
+  $("coords").textContent="(X, Y) = ("+X+", "+Y+"),  e = "+e+",  X − ep = "+r+",  48p(T, g, H, γ) = ("+[T,G,H,J].join(", ")+").";
+  $("results").hidden=false;
+}
+function show(t){
+  try{const v=evaluate(t);target=t;$("target").value=String(t);$("error").textContent="";render(v);}
+  catch(e){$("results").hidden=true;$("error").textContent=say("Arithmetic check failed.","算术一致性检查失败。");throw e;}
+}
+function language(){
+  document.documentElement.lang=zh?"zh-CN":"en";
+  document.querySelectorAll("[data-en]").forEach(x=>x.textContent=zh?x.dataset.zh:x.dataset.en);
+  document.title=document.querySelector("h1").textContent;
+  $("lang").textContent=zh?"English":"中文";show(target);
+}
+const basis=construct();
+$("form").addEventListener("submit",ev=>{
+  ev.preventDefault();const s=$("target").value.trim();
+  if(!/^[0-9]+$/.test(s)||Number(s)>=M){$("error").textContent=say("Enter an integer from 0 to 119746460.","请输入 0 到 119746460 之间的整数。");$("results").hidden=true;return;}
+  show(Number(s));
+});
+document.querySelectorAll("[data-t]").forEach(btn=>btn.addEventListener("click",()=>show(Number(btn.dataset.t))));
+$("lang").addEventListener("click",()=>{zh=!zh;language();});
+$("diagonal").addEventListener("click",()=>show((2*basis.keys().next().value)%M));
+language();
+</script>
+</html>

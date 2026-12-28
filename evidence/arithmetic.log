@@ -1,0 +1,12 @@
+Python 3.13.14
+g++.EXE (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 15.3.0
+geometry60 matches 24 reference lines
+parameters60 matches 5 reference lines
+Building and running bridge60
+Bridge: 167 contiguous rows, inverses and shifts checked, 157 monotone tables
+Bridge: 157 cap tables checked against reconstructed extrema
+bridge60 matches 169 reference lines
+Building and running lattice
+lattice matches 20 reference lines
+witness matches 19 reference lines
+PASS

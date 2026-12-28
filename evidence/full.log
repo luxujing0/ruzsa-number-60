@@ -1,0 +1,1252 @@
++ lean --version
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+  0.1 seconds
+Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679
++ lean -j2 -s 65536 -o Ruzsa/RayAnalytic.olean Ruzsa/RayAnalytic.lean
+'Ruzsa.Params.interval_from_schoenfeld' depends on axioms: [propext, Classical.choice, Quot.sound]
+  8.1 seconds
++ lean -j2 -s 65536 -o Ruzsa/PrimeGap.olean Ruzsa/PrimeGap.lean
+'Ruzsa.Params.primeGap435' depends on axioms: [propext, Classical.choice, Quot.sound]
+  14.3 seconds
++ python -B audit_prime.py
+Modules 873 critical path 55 roots 34
+critical starting set [(55, 'Lib.General.LinearAlgebra.Base'), (23, 'PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Complex.LogBounds'), (23, 'PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Norm'), (21, 'PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorSupport')]
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+resume 873 pending 0 max jobs 1
+built 873 errors [] unresolved 0
+
+Upstream modules: 873 warnings: 298
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchoenfeldRH.schoenfeld_large_of_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.interval_from_schoenfeld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.primeGap435' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: 873 upstream receipts and four standard axiom reports
+  16.3 seconds
++ python -B Bridge/rebuild.py --jobs 2
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lean -c Bridge/Basic.c -o Bridge/Basic.olean Bridge/Basic.lean
+Verified Basic in 0.90s
++ lean -c Bridge/Histogram.c -o Bridge/Histogram.olean Bridge/Histogram.lean
+Verified Histogram in 0.78s
++ lean -c Bridge/Triangle.c -o Bridge/Triangle.olean Bridge/Triangle.lean
+Verified Triangle in 0.79s
++ lean -c Bridge/Certificate.c -o Bridge/Certificate.olean Bridge/Certificate.lean
+Verified Certificate in 1.01s
++ lean -c Bridge/Row.c -o Bridge/Row.olean Bridge/Row.lean
+Verified Row in 0.78s
++ lean -o Bridge/Data.olean Bridge/Data.lean
+Verified Data in 2.83s
++ lean -o Bridge/Verify.olean Bridge/Verify.lean
+Verified Verify in 0.74s
++ leanc -O3 -shared -o Bridge/BridgeNative.dll Bridge/Basic.c Bridge/Histogram.c Bridge/Triangle.c Bridge/Certificate.c Bridge/Row.c
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Initial.olean Bridge/Initial.lean
+Verified Initial in 1.01s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Small.olean Bridge/Small.lean
+Verified Small in 5.34s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch00.olean Bridge/Batch00.lean
+Verified Batch00 in 0.75s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch01.olean Bridge/Batch01.lean
+Verified Batch01 in 0.91s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch02.olean Bridge/Batch02.lean
+Verified Batch02 in 1.06s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch03.olean Bridge/Batch03.lean
+Verified Batch03 in 1.60s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch04.olean Bridge/Batch04.lean
+Verified Batch04 in 2.89s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch05.olean Bridge/Batch05.lean
+Verified Batch05 in 6.05s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch06.olean Bridge/Batch06.lean
+Verified Batch06 in 10.08s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch07.olean Bridge/Batch07.lean
+Verified Batch07 in 16.11s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch08.olean Bridge/Batch08.lean
+Verified Batch08 in 26.57s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch09.olean Bridge/Batch09.lean
+Verified Batch09 in 38.08s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch10.olean Bridge/Batch10.lean
+Verified Batch10 in 55.94s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Batch11.olean Bridge/Batch11.lean
+Verified Batch11 in 75.17s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf150.olean Bridge/Leaf150.lean
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf140.olean Bridge/Leaf140.lean
+Verified Leaf140 in 18.89s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf141.olean Bridge/Leaf141.lean
+Verified Leaf150 in 23.35s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf151.olean Bridge/Leaf151.lean
+Verified Leaf141 in 18.62s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf142.olean Bridge/Leaf142.lean
+Verified Leaf151 in 22.59s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf152.olean Bridge/Leaf152.lean
+Verified Leaf142 in 18.57s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf143.olean Bridge/Leaf143.lean
+Verified Leaf152 in 22.49s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf153.olean Bridge/Leaf153.lean
+Verified Leaf143 in 19.09s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf144.olean Bridge/Leaf144.lean
+Verified Leaf153 in 22.63s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf154.olean Bridge/Leaf154.lean
+Verified Leaf144 in 19.07s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf145.olean Bridge/Leaf145.lean
+Verified Leaf145 in 19.64s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf146.olean Bridge/Leaf146.lean
+Verified Leaf154 in 23.34s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf155.olean Bridge/Leaf155.lean
+Verified Leaf146 in 21.29s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf147.olean Bridge/Leaf147.lean
+Verified Leaf147 in 57.23s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf148.olean Bridge/Leaf148.lean
+Verified Leaf155 in 78.00s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf156.olean Bridge/Leaf156.lean
+Verified Leaf148 in 23.53s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf149.olean Bridge/Leaf149.lean
+Verified Leaf156 in 26.37s
++ lean -o Bridge/Batch15.olean Bridge/Batch15.lean
+Verified Batch15 in 0.77s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf130.olean Bridge/Leaf130.lean
+Verified Leaf130 in 15.23s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf131.olean Bridge/Leaf131.lean
+Verified Leaf149 in 24.39s
++ lean -o Bridge/Batch14.olean Bridge/Batch14.lean
+Verified Batch14 in 1.03s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf120.olean Bridge/Leaf120.lean
+Verified Leaf131 in 18.86s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf132.olean Bridge/Leaf132.lean
+Verified Leaf120 in 14.20s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf121.olean Bridge/Leaf121.lean
+Verified Leaf121 in 14.87s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf122.olean Bridge/Leaf122.lean
+Verified Leaf132 in 18.72s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf133.olean Bridge/Leaf133.lean
+Verified Leaf122 in 15.32s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf123.olean Bridge/Leaf123.lean
+Verified Leaf133 in 20.61s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf134.olean Bridge/Leaf134.lean
+Verified Leaf123 in 15.95s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf124.olean Bridge/Leaf124.lean
+Verified Leaf134 in 21.17s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf135.olean Bridge/Leaf135.lean
+Verified Leaf124 in 15.64s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf125.olean Bridge/Leaf125.lean
+Verified Leaf135 in 15.32s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf136.olean Bridge/Leaf136.lean
+Verified Leaf125 in 12.21s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf126.olean Bridge/Leaf126.lean
+Verified Leaf126 in 12.89s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf127.olean Bridge/Leaf127.lean
+Verified Leaf136 in 16.10s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf137.olean Bridge/Leaf137.lean
+Verified Leaf127 in 14.51s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf128.olean Bridge/Leaf128.lean
+Verified Leaf137 in 17.50s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf138.olean Bridge/Leaf138.lean
+Verified Leaf128 in 14.17s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf129.olean Bridge/Leaf129.lean
+Verified Leaf138 in 18.19s
++ lean --load-dynlib=Bridge/BridgeNative.dll -o Bridge/Leaf139.olean Bridge/Leaf139.lean
+Verified Leaf129 in 14.59s
++ lean -o Bridge/Batch12.olean Bridge/Batch12.lean
+Verified Batch12 in 0.84s
+Verified Leaf139 in 17.75s
++ lean -o Bridge/Batch13.olean Bridge/Batch13.lean
+Verified Batch13 in 0.85s
++ lean -o Bridge/Complete.olean Bridge/Complete.lean
+Verified Complete in 1.00s
++ lean Bridge/Audit.lean
+Ruzsa.Bridge.section_eight (m : Nat) : 0 < m → m ≤ 100000000 → Ruzsa.Good m
+def Ruzsa.Good : Nat → Prop :=
+fun m =>
+  ∃ A,
+    A.Nodup ∧
+      (∀ (x : Nat), x ∈ A → x < m) ∧
+        ∀ (t : Nat),
+          t < m →
+            1 ≤ List.count t (List.flatMap (fun x => List.map (fun y => (x + y) % m) A) A) ∧
+              List.count t (List.flatMap (fun x => List.map (fun y => (x + y) % m) A) A) ≤ 60
+'Ruzsa.Bridge.Window.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Bridge.Row.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Bridge.chain_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Bridge.section_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1]
+  652.1 seconds
++ lean -j2 -s 65536 -o Geo/Triangle.olean Geo/Triangle.lean
+  26.9 seconds
++ lean -j2 -s 65536 -o Geo/Trees.olean Geo/Trees.lean
+  5.3 seconds
++ lean -j2 -s 65536 -o Geo/Intervals.olean Geo/Intervals.lean
+  5.3 seconds
++ lean -j2 -s 65536 -o Geo/Score.olean Geo/Score.lean
+  5.9 seconds
++ lean -j2 -s 65536 -o Geo/Formula.olean Geo/Formula.lean
+  6.6 seconds
++ lean -j2 -s 65536 -o Geo/Window.olean Geo/Window.lean
+  5.4 seconds
++ lean -j2 -s 65536 -o Geo/Spacing.olean Geo/Spacing.lean
+  6.7 seconds
++ lean -j2 -s 65536 -o Geo/Ends.olean Geo/Ends.lean
+  7.0 seconds
++ lean -j2 -s 65536 -o Geo/Arcs.olean Geo/Arcs.lean
+  5.6 seconds
++ lean -j2 -s 65536 -o Geo/TwoEnds.olean Geo/TwoEnds.lean
+  6.4 seconds
++ lean -j2 -s 65536 -o Bridge/Full.olean Bridge/Full.lean
+  5.8 seconds
++ lean -j2 -s 65536 -o Geo/Vertical.olean Geo/Vertical.lean
+  5.1 seconds
++ lean -j2 -s 65536 -o Geo/Check.olean Geo/Check.lean
+  5.0 seconds
++ lean -j2 -s 65536 -o Bridge/WindowCover.olean Bridge/WindowCover.lean
+  5.7 seconds
++ lean -j2 -s 65536 -o Bridge/Labels.olean Bridge/Labels.lean
+  5.1 seconds
++ lean -j2 -s 65536 -o Roots/Roots.olean Roots/Roots.lean
+  23.1 seconds
++ lean -j2 -s 65536 -o Roots/Carry.olean Roots/Carry.lean
+  7.4 seconds
++ lean -j2 -s 65536 -o Roots/Aggregate.olean Roots/Aggregate.lean
+  7.1 seconds
++ lean -j2 -s 65536 -o Params/Arithmetic.olean Params/Arithmetic.lean
+  6.1 seconds
++ lean -j2 -s 65536 -o Params/Ray.olean Params/Ray.lean
+  4.9 seconds
++ lean -j2 -s 65536 -o Params/Finite.olean Params/Finite.lean
+  5.0 seconds
++ lean -j2 -s 65536 -o Params/Selection.olean Params/Selection.lean
+  6.2 seconds
++ lean -j2 -s 65536 -o Params/Scaled.olean Params/Scaled.lean
+  6.9 seconds
++ lean -j2 -s 65536 -o Params/Lifts.olean Params/Lifts.lean
+  6.8 seconds
++ lean -j2 -s 65536 -o Params/Combined.olean Params/Combined.lean
+  6.6 seconds
++ lean -j2 -s 65536 -o Params/Points.olean Params/Points.lean
+  6.8 seconds
++ lean -j2 -s 65536 -o Params/Cover.olean Params/Cover.lean
+  7.2 seconds
++ lean -j2 -s 65536 -o Roots/OneLift.olean Roots/OneLift.lean
+  7.0 seconds
++ lean -j2 -s 65536 -o Projection.olean Projection.lean
+  7.0 seconds
++ lean -j2 -s 65536 -o Standard.olean Standard.lean
+  5.7 seconds
++ lean -j2 -s 65536 -o Reduction.olean Reduction.lean
+  6.3 seconds
++ lean -j2 -s 65536 -o Dusart.olean Dusart.lean
+  14.6 seconds
++ lean -j2 -s 65536 -o ProjectedSet.olean ProjectedSet.lean
+  6.6 seconds
++ lean -j2 -s 65536 -o Example.olean Example.lean
+'Ruzsa.Example.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+  9.2 seconds
++ lean -j2 -s 65536 -o Comparison.olean Comparison.lean
+'Ruzsa.adjacent_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.adjacent_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+  6.2 seconds
++ lean -j2 -s 65536 LogicAudit.lean
+structure Ruzsa.Checks : Prop
+number of parameters: 0
+fields:
+  Ruzsa.Checks.initial : Ruzsa.Bridge.initialCheck 4549 = true
+  Ruzsa.Checks.folds : Ruzsa.Bridge.foldRows.all Ruzsa.Bridge.Row.check = true
+  Ruzsa.Checks.windows_ok : Ruzsa.Bridge.windows.all Ruzsa.Bridge.Row.check = true
+  Ruzsa.Checks.domainA : Ruzsa.Geo.verifyTen false = true
+  Ruzsa.Checks.domainB : Ruzsa.Geo.verifyTen true = true
+  Ruzsa.Checks.middle : 457429345 ≤ Ruzsa.Params.scan Ruzsa.Params.middleInterval 100000000 Ruzsa.Params.middleCodes
+  Ruzsa.Checks.prime : 11194859520000000000 ≤
+      Ruzsa.Params.scan Ruzsa.Params.primeInterval 457429345 Ruzsa.Params.primeCodes
+constructor:
+  Ruzsa.Checks.mk (initial : Ruzsa.Bridge.initialCheck 4549 = true)
+    (folds : Ruzsa.Bridge.foldRows.all Ruzsa.Bridge.Row.check = true)
+    (windows_ok : Ruzsa.Bridge.windows.all Ruzsa.Bridge.Row.check = true) (domainA : Ruzsa.Geo.verifyTen false = true)
+    (domainB : Ruzsa.Geo.verifyTen true = true)
+    (middle : 457429345 ≤ Ruzsa.Params.scan Ruzsa.Params.middleInterval 100000000 Ruzsa.Params.middleCodes)
+    (prime : 11194859520000000000 ≤ Ruzsa.Params.scan Ruzsa.Params.primeInterval 457429345 Ruzsa.Params.primeCodes) :
+    Ruzsa.Checks
+def Ruzsa.Params.PrimeGap : Prop :=
+∀ (x : ℕ), 512000000 ≤ x → ∃ p, Nat.Prime p ∧ x < p ∧ 10000 * p ≤ 10076 * x
+def Ruzsa.Dusart68 : Prop :=
+∀ (x : ℝ), 396738 ≤ x → ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x * (1 + 1 / (25 * Real.log x ^ 2))
+Ruzsa.ratio_of_dusart (h : Ruzsa.Dusart68) {x : ℝ} (hx : 396738 ≤ x) : ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p < 1001 / 1000 * x
+Ruzsa.uniform_60_of_checks_and_dusart (c : Ruzsa.Checks) (h : Ruzsa.Dusart68) (m : ℕ) (hm : 0 < m) :
+  ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60
+Ruzsa.finite_60_of_checks (c : Ruzsa.Checks) (m : ℕ) (hm : 0 < m) (hu : m ≤ 11194859520000000000) :
+  ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60
+Ruzsa.uniform_60_of_checks (c : Ruzsa.Checks) (gap : Ruzsa.Params.PrimeGap) (m : ℕ) (hm : 0 < m) :
+  ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60
+'Ruzsa.Bridge.covers' does not depend on any axioms
+'Ruzsa.Bridge.all_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Geo.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.select_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.tail_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.good_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.finite_60_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.uniform_60_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.gap_of_dusart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.uniform_60_of_checks_and_dusart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.Example.attained : {z ∈ Ruzsa.Example.basis ×ˢ Ruzsa.Example.basis | z.1 + z.2 = 19076647}.card = 60
+'Ruzsa.Example.score_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.adjacent_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.adjacent_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+  7.1 seconds
+PASS 16 axiom reports
++ lean -j2 -s 65536 -o Geo/Decisions.olean Geo/Decisions.lean
+  40.3 seconds
++ lean -j2 -s 65536 -o Params/Decisions.olean Params/Decisions.lean
+  6.0 seconds
++ lean -j2 -s 65536 -o Ruzsa60.olean Ruzsa60.lean
+  6.7 seconds
++ lean -j2 -s 65536 -o Applications.olean Applications.lean
+  7.2 seconds
++ lean -j2 -s 65536 Audit.lean
+def Ruzsa.Good : ℕ → Prop :=
+fun m =>
+  ∃ A,
+    A.Nodup ∧
+      (∀ x ∈ A, x < m) ∧
+        ∀ t < m,
+          1 ≤ List.count t (List.flatMap (fun x => List.map (fun y => (x + y) % m) A) A) ∧
+            List.count t (List.flatMap (fun x => List.map (fun y => (x + y) % m) A) A) ≤ 60
+def Ruzsa.Params.PrimeGap : Prop :=
+∀ (x : ℕ), 512000000 ≤ x → ∃ p, Nat.Prime p ∧ x < p ∧ 10000 * p ≤ 10076 * x
+Ruzsa.finite_60 (m : ℕ) (hm : 0 < m) (hu : m ≤ 11194859520000000000) : Ruzsa.Good m
+Ruzsa.uniform_60_of_gap (gap : Ruzsa.Params.PrimeGap) (m : ℕ) (hm : 0 < m) : Ruzsa.Good m
+Ruzsa.uniform_60_of_short_intervals (short : ∀ (x : ℕ), 396738 ≤ x → ∃ p, Nat.Prime p ∧ x < p ∧ 1000 * p ≤ 1001 * x)
+  (m : ℕ) : 0 < m → Ruzsa.Good m
+Ruzsa.uniform_60_of_cubes (cubes : ∀ (n : ℕ), 1 ≤ n → ∃ p, Nat.Prime p ∧ n ^ 3 < p ∧ p < (n + 1) ^ 3) (m : ℕ) :
+  0 < m → Ruzsa.Good m
+Ruzsa.finite_60_set (m : ℕ) (hm : 0 < m) (hu : m ≤ 11194859520000000000) :
+  ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60
+Ruzsa.uniform_60_set_of_gap (gap : Ruzsa.Params.PrimeGap) (m : ℕ) (hm : 0 < m) :
+  ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60
+Ruzsa.Example.attained : {z ∈ Ruzsa.Example.basis ×ˢ Ruzsa.Example.basis | z.1 + z.2 = 19076647}.card = 60
+'Ruzsa.Example.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.checks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+'Ruzsa.Good.to_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.section_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.restricted_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Geo.vertical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.atLift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Geo.geometry_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Geo.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.select_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.select_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Bridge.section_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1]
+'Ruzsa.projection_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.good_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.finite_60' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+'Ruzsa.uniform_60_of_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+'Ruzsa.uniform_60_of_short_intervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+'Ruzsa.uniform_60_of_cubes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+'Ruzsa.finite_60_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+'Ruzsa.uniform_60_set_of_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+
+  6.4 seconds
+PASS 22 axiom reports
++ lean -j2 -s 65536 ApplicationsAudit.lean
+def Ruzsa.Feasible : ℕ → ℕ → Prop :=
+fun m r => ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ r
+def Ruzsa.number : ℕ → ℕ :=
+fun m => sInf {r | Ruzsa.Feasible m r}
+def Ruzsa.Dusart68 : Prop :=
+∀ (x : ℝ), 396738 ≤ x → ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x * (1 + 1 / (25 * Real.log x ^ 2))
+Ruzsa.uniform_60_of_dusart (h : Ruzsa.Dusart68) (m : ℕ) (hm : 0 < m) :
+  ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60
+Ruzsa.adjacent_comparison (m : ℕ) (hm : 0 < m) :
+  Ruzsa.number m ≤ 4 * Ruzsa.number (m + 1) ∧ Ruzsa.number (m + 1) ≤ 4 * Ruzsa.number m
+Ruzsa.number_le_60_of_gap (gap : Ruzsa.Params.PrimeGap) (m : ℕ) (hm : 0 < m) : Ruzsa.number m ≤ 60
+Ruzsa.adjacent_45_of_gap (gap : Ruzsa.Params.PrimeGap) (m : ℕ) (hm : 0 < m) :
+  |↑(Ruzsa.number (m + 1)) - ↑(Ruzsa.number m)| ≤ 45
+'Ruzsa.feasible_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.adjacent_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.adjacent_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.number_le_60_of_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+'Ruzsa.adjacent_45_of_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+'Ruzsa.uniform_60_of_dusart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+Ruzsa.Example.counts (t : ZMod 119746461) :
+  1 ≤ {z ∈ Ruzsa.Example.basis ×ˢ Ruzsa.Example.basis | z.1 + z.2 = t}.card ∧
+    {z ∈ Ruzsa.Example.basis ×ˢ Ruzsa.Example.basis | z.1 + z.2 = t}.card ≤ 60
+'Ruzsa.Example.counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1]
+
+  7.3 seconds
+PASS 7 axiom reports
++ lean -j2 -s 65536 -o UniformLogic.olean UniformLogic.lean
+  105.0 seconds
++ lean -j2 -s 65536 -o Uniform.olean Uniform.lean
+  21.6 seconds
++ lean -j2 -s 65536 UniformAudit.lean
+Ruzsa.uniform_60 (m : ℕ) (hm : 0 < m) :
+  ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60
+theorem Ruzsa.uniform_60 : ∀ (m : ℕ),
+  0 < m → ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60 :=
+fun m hm => Ruzsa.uniform_60_of_evaluations Ruzsa.checks m hm
+'Ruzsa.Params.primeGap435' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.uniform_60_of_evaluations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.uniform_60' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+Ruzsa.number_le_60 (m : ℕ) (hm : 0 < m) : Ruzsa.number m ≤ 60
+Ruzsa.adjacent_45 (m : ℕ) (hm : 0 < m) : |↑(Ruzsa.number (m + 1)) - ↑(Ruzsa.number m)| ≤ 45
+'Ruzsa.number_le_60' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+'Ruzsa.adjacent_45' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Ruzsa.Bridge.checked120._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked121._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked122._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked123._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked124._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked125._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked126._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked127._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked128._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked129._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked130._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked131._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked132._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked133._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked134._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked135._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked136._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked137._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked138._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked139._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked140._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked141._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked142._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked143._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked144._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked145._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked146._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked147._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked148._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked149._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked150._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked151._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked152._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked153._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked154._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked155._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked156._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_folds._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.checked_initial._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified00._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified01._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified02._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified03._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified04._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified05._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified06._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified07._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified08._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified09._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified10._native.native_decide.ax_1_1,
+ Ruzsa.Bridge.verified11._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainA._native.native_decide.ax_1_1,
+ Ruzsa.Geo.domainB._native.native_decide.ax_1_1,
+ Ruzsa.Params.middle_check._native.native_decide.ax_1_1,
+ Ruzsa.Params.prime_check._native.native_decide.ax_1_1]
+
+  14.8 seconds
+PASS 5 axiom reports
+PASS Lean 4.35.0, scope full, 1177.6 seconds
+All positive moduli. No prime hypothesis. Native facts: 55

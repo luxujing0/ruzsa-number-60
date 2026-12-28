@@ -1,0 +1,150 @@
++ lean --version
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+  0.1 seconds
+Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679
++ python -B Bridge/rebuild.py --jobs 1 --generic-only
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lean -c Bridge/Basic.c -o Bridge/Basic.olean Bridge/Basic.lean
+Verified Basic in 1.38s
++ lean -c Bridge/Histogram.c -o Bridge/Histogram.olean Bridge/Histogram.lean
+Verified Histogram in 1.16s
++ lean -c Bridge/Triangle.c -o Bridge/Triangle.olean Bridge/Triangle.lean
+Verified Triangle in 0.99s
++ lean -c Bridge/Certificate.c -o Bridge/Certificate.olean Bridge/Certificate.lean
+Verified Certificate in 1.28s
++ lean -c Bridge/Row.c -o Bridge/Row.olean Bridge/Row.lean
+Verified Row in 1.01s
++ lean -o Bridge/Data.olean Bridge/Data.lean
+Verified Data in 3.95s
++ lean -o Bridge/Verify.olean Bridge/Verify.lean
+Verified Verify in 0.89s
+  10.8 seconds
++ lean -j2 -s 65536 -o Geo/Triangle.olean Geo/Triangle.lean
+  6.2 seconds
++ lean -j2 -s 65536 -o Geo/Trees.olean Geo/Trees.lean
+  6.1 seconds
++ lean -j2 -s 65536 -o Geo/Intervals.olean Geo/Intervals.lean
+  6.0 seconds
++ lean -j2 -s 65536 -o Geo/Score.olean Geo/Score.lean
+  7.0 seconds
++ lean -j2 -s 65536 -o Geo/Formula.olean Geo/Formula.lean
+  7.6 seconds
++ lean -j2 -s 65536 -o Geo/Window.olean Geo/Window.lean
+  5.9 seconds
++ lean -j2 -s 65536 -o Geo/Spacing.olean Geo/Spacing.lean
+  6.7 seconds
++ lean -j2 -s 65536 -o Geo/Ends.olean Geo/Ends.lean
+  6.9 seconds
++ lean -j2 -s 65536 -o Geo/Arcs.olean Geo/Arcs.lean
+  6.6 seconds
++ lean -j2 -s 65536 -o Geo/TwoEnds.olean Geo/TwoEnds.lean
+  11.9 seconds
++ lean -j2 -s 65536 -o Bridge/Full.olean Bridge/Full.lean
+  11.6 seconds
++ lean -j2 -s 65536 -o Geo/Vertical.olean Geo/Vertical.lean
+  9.9 seconds
++ lean -j2 -s 65536 -o Geo/Check.olean Geo/Check.lean
+  6.8 seconds
++ lean -j2 -s 65536 -o Bridge/WindowCover.olean Bridge/WindowCover.lean
+  7.7 seconds
++ lean -j2 -s 65536 -o Bridge/Labels.olean Bridge/Labels.lean
+  6.0 seconds
++ lean -j2 -s 65536 -o Roots/Roots.olean Roots/Roots.lean
+  17.3 seconds
++ lean -j2 -s 65536 -o Roots/Carry.olean Roots/Carry.lean
+  14.3 seconds
++ lean -j2 -s 65536 -o Roots/Aggregate.olean Roots/Aggregate.lean
+  13.5 seconds
++ lean -j2 -s 65536 -o Params/Arithmetic.olean Params/Arithmetic.lean
+  11.6 seconds
++ lean -j2 -s 65536 -o Params/Ray.olean Params/Ray.lean
+  6.9 seconds
++ lean -j2 -s 65536 -o Params/Finite.olean Params/Finite.lean
+  6.0 seconds
++ lean -j2 -s 65536 -o Params/Selection.olean Params/Selection.lean
+  8.8 seconds
++ lean -j2 -s 65536 -o Params/Scaled.olean Params/Scaled.lean
+  8.8 seconds
++ lean -j2 -s 65536 -o Params/Lifts.olean Params/Lifts.lean
+  8.5 seconds
++ lean -j2 -s 65536 -o Params/Combined.olean Params/Combined.lean
+  7.7 seconds
++ lean -j2 -s 65536 -o Params/Points.olean Params/Points.lean
+  8.6 seconds
++ lean -j2 -s 65536 -o Params/Cover.olean Params/Cover.lean
+  8.7 seconds
++ lean -j2 -s 65536 -o Roots/OneLift.olean Roots/OneLift.lean
+  12.5 seconds
++ lean -j2 -s 65536 -o Projection.olean Projection.lean
+  9.2 seconds
++ lean -j2 -s 65536 -o Standard.olean Standard.lean
+  6.7 seconds
++ lean -j2 -s 65536 -o Reduction.olean Reduction.lean
+  9.5 seconds
++ lean -j2 -s 65536 -o Dusart.olean Dusart.lean
+  12.8 seconds
++ lean -j2 -s 65536 -o ProjectedSet.olean ProjectedSet.lean
+  11.8 seconds
++ lean -j2 -s 65536 -o Example.olean Example.lean
+'Ruzsa.Example.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+  15.9 seconds
++ lean -j2 -s 65536 -o Comparison.olean Comparison.lean
+'Ruzsa.adjacent_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.adjacent_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+  12.1 seconds
++ lean -j2 -s 65536 LogicAudit.lean
+structure Ruzsa.Checks : Prop
+number of parameters: 0
+fields:
+  Ruzsa.Checks.initial : Ruzsa.Bridge.initialCheck 4549 = true
+  Ruzsa.Checks.folds : Ruzsa.Bridge.foldRows.all Ruzsa.Bridge.Row.check = true
+  Ruzsa.Checks.windows_ok : Ruzsa.Bridge.windows.all Ruzsa.Bridge.Row.check = true
+  Ruzsa.Checks.domainA : Ruzsa.Geo.verifyTen false = true
+  Ruzsa.Checks.domainB : Ruzsa.Geo.verifyTen true = true
+  Ruzsa.Checks.middle : 457429345 ≤ Ruzsa.Params.scan Ruzsa.Params.middleInterval 100000000 Ruzsa.Params.middleCodes
+  Ruzsa.Checks.prime : 11194859520000000000 ≤
+      Ruzsa.Params.scan Ruzsa.Params.primeInterval 457429345 Ruzsa.Params.primeCodes
+constructor:
+  Ruzsa.Checks.mk (initial : Ruzsa.Bridge.initialCheck 4549 = true)
+    (folds : Ruzsa.Bridge.foldRows.all Ruzsa.Bridge.Row.check = true)
+    (windows_ok : Ruzsa.Bridge.windows.all Ruzsa.Bridge.Row.check = true) (domainA : Ruzsa.Geo.verifyTen false = true)
+    (domainB : Ruzsa.Geo.verifyTen true = true)
+    (middle : 457429345 ≤ Ruzsa.Params.scan Ruzsa.Params.middleInterval 100000000 Ruzsa.Params.middleCodes)
+    (prime : 11194859520000000000 ≤ Ruzsa.Params.scan Ruzsa.Params.primeInterval 457429345 Ruzsa.Params.primeCodes) :
+    Ruzsa.Checks
+def Ruzsa.Params.PrimeGap : Prop :=
+∀ (x : ℕ), 512000000 ≤ x → ∃ p, Nat.Prime p ∧ x < p ∧ 10000 * p ≤ 10076 * x
+def Ruzsa.Dusart68 : Prop :=
+∀ (x : ℝ), 396738 ≤ x → ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x * (1 + 1 / (25 * Real.log x ^ 2))
+Ruzsa.ratio_of_dusart (h : Ruzsa.Dusart68) {x : ℝ} (hx : 396738 ≤ x) : ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p < 1001 / 1000 * x
+Ruzsa.uniform_60_of_checks_and_dusart (c : Ruzsa.Checks) (h : Ruzsa.Dusart68) (m : ℕ) (hm : 0 < m) :
+  ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60
+Ruzsa.finite_60_of_checks (c : Ruzsa.Checks) (m : ℕ) (hm : 0 < m) (hu : m ≤ 11194859520000000000) :
+  ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60
+Ruzsa.uniform_60_of_checks (c : Ruzsa.Checks) (gap : Ruzsa.Params.PrimeGap) (m : ℕ) (hm : 0 < m) :
+  ∃ A, ∀ (t : ZMod m), 1 ≤ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ∧ {z ∈ A ×ˢ A | z.1 + z.2 = t}.card ≤ 60
+'Ruzsa.Bridge.covers' does not depend on any axioms
+'Ruzsa.Bridge.all_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Geo.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.select_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.tail_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.good_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.finite_60_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.uniform_60_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.gap_of_dusart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.uniform_60_of_checks_and_dusart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.Example.attained : {z ∈ Ruzsa.Example.basis ×ˢ Ruzsa.Example.basis | z.1 + z.2 = 19076647}.card = 60
+'Ruzsa.Example.score_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Example.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.adjacent_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.adjacent_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+  9.8 seconds
+PASS 16 axiom reports
+PASS Lean 4.35.0, scope logic, 344.4 seconds
+The seven numerical checks and PrimeGap are explicit premises.

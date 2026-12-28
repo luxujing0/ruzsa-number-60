@@ -1,0 +1,225 @@
+\section{An example and the scope of verification}\label{sec:verification}
+
+\subsection{An attained value for the construction}\label{sec:attained}
+For a check on the multiplicities after projection, take
+\[
+ m=119\,746\,461,\quad p=1637,\quad d=4,\quad V=8130.
+\]
+These parameters satisfy row B. The coefficients are $(2,3,4,5)$ and
+$b=1330$. The $44\,973$ labelled points give $44\,969$ distinct residues.
+At $t=19\,076\,647$, the supplementary file \code{pairs.csv} lists
+30 distinct unordered pairs, all off the diagonal. For an upper
+bound at the same target, take the initial lift $(X,Y)=(12\,382,-4\,154)$.
+Here $e=8$, $X-ep=-714$, and
+\[
+   48p(T,g,H,\gamma)=(97\,774,390\,264,368\,328,111\,700).
+\]
+Only five of the 45 terms in \eqref{eq:cost} are positive. They are
+\[
+\begin{array}{c|rrrrr}
+(h,z)&(0,0)&(1,-1)&(1,0)&(2,-1)&(2,0)\\ \hline
+\mathcal B_{h,z}&36&4&16&2&2
+\end{array}
+\]
+so $r_A(t)=60$. Thus this choice of parameters attains the upper bound.
+It does not give a lower bound
+of $60$ on $R_m$, since a different basis may have a smaller maximum.
+
+\subsection{Formal statements}
+In Lean, $A$ has type \mbox{\code{Finset (ZMod m)}}. The count at $t$
+is the cardinality of the subset of $A\times A$ on which the sum equals $t$.
+The passage from lists without duplicates to this formulation is
+proved in \code{Standard.lean}.
+
+For clarity, the following is the only prime-distribution input to the
+formal reduction. For every integer $x\ge512\,000\,000$ there is a
+prime $p$ with
+\begin{equation}\label{eq:primegap}
+                x<p,\qquad 10000p\le10076x .
+\end{equation}
+This follows from the quoted result of Dusart. For
+$m\ge42.705\,(512\,000\,000)^2$, apply \eqref{eq:primegap} at
+$x=\lfloor\sqrt{m/42.705}\rfloor$. Then $p\ge x+1$ and
+$4.670(1.0076)^2<4.745$, which give \eqref{eq:band}. The formal
+certificate uses a longer finite chain so that this replacement is
+valid. The intermediate list contains $87\,443$ codes for triples
+$(p,d,V)$, and the second list contains $1\,542$ primes. The verifier
+recomputes eligibility, the interval endpoints and the union, reaching
+respectively $457\,432\,496$ and $11\,254\,161\,847\,105\,852\,586$.
+
+The formalization uses Lean 4.35.0. The declaration
+\code{Ruzsa.uniform\_60\_of\_checks} in \code{Reduction.lean} proves
+Theorem~\ref{thm:main} from \eqref{eq:primegap} and seven finite tests.
+Three concern the initial range, direct reductions and longer intervals
+of Section~\ref{sec:small}. Two check the triangular subdivisions in
+Section~\ref{sec:cert}. The other two verify the parameter chains just
+described. The axiom report for this implication contains only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+The tests are discharged using \code{native\_decide}. The 157 longer
+intervals are split into twelve batches and 37 individual rows. Thus
+the seven tests use 55 native decisions in all. These appear as separate
+compiler-generated facts in the axiom report. They rely on Lean's
+compiler and runtime, including compiled code generated from the Lean
+histogram routines. The proof of the implications from the tests uses
+none of these facts.
+
+In \code{Ruzsa60.lean}, \code{Ruzsa.finite\_60\_set} proves the result
+without a prime-interval hypothesis through
+\[
+ 42.705\,(512\,000\,000)^2=11\,194\,859\,520\,000\,000\,000 .
+\]
+The theorem \code{Ruzsa.uniform\_60\_set\_of\_gap} gives the uniform bound
+with only \eqref{eq:primegap} as a hypothesis. Alternatively,
+\code{Ruzsa.uniform\_60\_of\_dusart} takes the real-variable statement
+of Proposition~6.8 of~\cite{dusart} directly. The reduction in
+\code{Dusart.lean} includes the logarithmic estimate of Section~\ref{sec:prime}.
+
+The example in Section~\ref{sec:attained} is formalized separately
+in \code{Example.lean}. The lower count uses 30 pairs of labels and their
+reversals. For the upper count, \code{Example.score\_vector} evaluates the
+45 terms above directly. Both computations use kernel reduction.
+Consequently the exact equality for the set of distinct projected residues
+uses only the three standard axioms. The label and set sizes are separate
+outputs of the enumeration programs.
+
+The file \code{Comparison.lean} defines $R_m$ as the least feasible
+bound and proves both adjacent comparisons of~\cite[Lemma~3.2]{dllnz}.
+The proof covers the new ordered pairs by four images of old
+representation sets. It uses only the three standard axioms.
+
+\subsection{An alternative formal proof of the prime input}
+The full supplement also supplies a Lean derivation of
+\eqref{eq:primegap}. Section~\ref{sec:prime} uses Dusart's proposition
+and does not depend on the analytic sources described here.
+
+In the compact source~\cite{alpoge}, the declaration \code{riemannHypothesis}
+has Mathlib's type \code{RiemannHypothesis}. Applying the conditional
+result of~\cite{sutherland} to this declaration
+gives the estimate
+\[
+       |\psi(y)-y|<\frac{\sqrt y\,\log^2 y}{8\pi}
+       \qquad(y\ge30\,000).
+\]
+These two inputs are the work of the cited projects. The source archive
+in the full supplement contains the 873 modules used from those projects.
+
+Here $\psi$ and $\vartheta$ are the Chebyshev functions, with
+$\vartheta(y)=\sum_{p\le y}\log p$ summed over primes. For
+$y\ge512\,000\,000$ put $u=y^{1/4}$. Then $u\ge150$, and
+$\log(u/150)\le u/150-1$ gives $\log y\le32u/150$.
+Using $\pi>3$ we obtain
+\[
+ \frac{\sqrt y\,\log^2 y}{8\pi}<\frac y{500},\qquad
+ 0\le\psi(y)-\vartheta(y)\le2\sqrt y\,\log y\le\frac{3y}{1000}.
+\]
+The middle estimate uses \code{Chebyshev.psi\_sub\_theta\_le} in Mathlib.
+It follows that
+\[
+   \vartheta(x)<1.002x<0.995(1.0076x)<\vartheta(1.0076x).
+\]
+The strict increase gives a prime in $(x,1.0076x]$, proving \eqref{eq:primegap}.
+
+The resulting \code{Ruzsa.Params.primeGap435} uses only the three
+standard axioms. In this version \code{Ruzsa.uniform\_60} assumes only
+$m>0$. Its axiom report, like those of \code{Ruzsa.number\_le\_60} and
+\code{Ruzsa.adjacent\_45}, adds the same 55 native decisions described
+above. The theorem \code{Ruzsa.uniform\_60\_of\_evaluations} takes the
+seven tests as premises and uses only the standard axioms.
+
+\subsection{Independent computations}
+The directory \code{checks} supplies a second route to the finite
+calculations. Running \code{python reproduce.py} rebuilds and checks
+the outputs of \code{geometry60.py}, \code{parameters60.py} and
+\code{bridge60.cpp}. The option \code{-{}-examples} adds direct
+enumeration for eighteen projected sets, including the example above.
+With \code{-{}-lean-tables} the program also checks the shifts and
+coefficient inverses in all 167 rows and compares the 157 tables
+of upper bounds with the extrema of the recomputed sum distributions.
+This route uses Python's standard library and a C++17 compiler. The
+separate script \code{verify\_windows.py} reuses the polygon subdivision
+and checks the vertical counts at interior sample points by intersecting
+the original windows. The program \code{certificates.py} reads the
+Lean data, traverses the 470 leaves using integer arithmetic, and checks
+both compressed lists of parameters.
+The supplementary instructions give the Lean build commands, source
+versions and audit output.
+
+\section*{Provenance and use of AI}
+The starting report~\cite{report} was supplied as a Gemini-generated
+research note. OpenAI Codex was used in developing the construction,
+deriving the estimates, writing the programs and Lean proofs, and
+drafting the manuscript. The argument is self-contained apart from
+the stated mathematical references and the accompanying finite
+certificates.
+
+\clearpage
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{alpoge}
+L. Alp\"oge with Claude, \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}{The
+Generalized Riemann Hypothesis for Dirichlet $L$-functions, in Lean~4},
+compact edition, GitHub \code{lsernau/grh-lean},
+revision \code{72fead1} (2026), module \code{Main}.
+
+\bibitem{chen}
+Y.-G. Chen, \href{https://doi.org/10.1016/j.jnt.2008.03.005}{The analogue of
+Erd\H{o}s--Tur\'an conjecture in $\mathbb Z_m$}, \emph{J. Number Theory} \textbf{128} (2008), 2573--2581.
+
+\bibitem{dllnz}
+Y. Ding, H. Li, J. Li, W. Niu and X. Zhao, Adjacent comparison bounds
+and extremal sets for Ruzsa numbers,
+\href{https://arxiv.org/abs/2606.11069v1}{arXiv:2606.11069v1} (2026).
+
+\bibitem{dsz}
+Y. Ding, Y.-C. Sun and L. Zhao, An improved upper bound on the Ruzsa
+number, \href{https://arxiv.org/abs/2607.06167v1}{arXiv:2607.06167v1}
+(2026), Theorems 1.1 and 1.3.
+
+\bibitem{dz}
+Y. Ding and L. Zhao, \href{https://doi.org/10.1142/S179304212450074X}{A new upper bound on Ruzsa's numbers on the
+Erd\H{o}s--Tur\'an conjecture}, \emph{Int. J. Number Theory}
+\textbf{20} (2024), 1515--1523.
+
+\bibitem{dusart}
+P. Dusart, Estimates of some functions over primes without R.H.,
+\href{https://arxiv.org/abs/1002.0442}{arXiv:1002.0442} (2010),
+Proposition 6.8, p.~8.
+
+\bibitem{et}
+P. Erd\H{o}s and P. Tur\'an, \href{https://doi.org/10.1112/jlms/s1-16.4.212}{On a problem of Sidon in additive number
+theory, and on some related problems}, \emph{J. London Math. Soc.}
+\textbf{16} (1941), 212--215.
+
+\bibitem{kuwahara}
+M. Kuwahara, \href{https://github.com/pxawtyy/math/blob/e1ea39a809c19a73253e9c00212aedf5175345f2/Erdos28/papers/upper_bound_82/upper_bound_82.tex}{An
+unconditional upper bound $R_m\le82$ and explicit asymptotic bound
+$R_m\le80$ for the Ruzsa number}, public manuscript, December 2026,
+GitHub \code{pxawtyy/math}, revision \code{e1ea39a}.
+
+\bibitem{octopus}
+Octopus project, Ding--Li problem on Ruzsa numbers, notes on
+\href{https://github.com/octopus-sios/math-killer/blob/dce8e2ae4781ca17ae48cc729554f1002b1820c8/results/ding-li-ruzsa-numbers-r-m-six/PROOF_96.md}{periodic truncation (96)}
+and \href{https://github.com/octopus-sios/math-killer/blob/dce8e2ae4781ca17ae48cc729554f1002b1820c8/results/ding-li-ruzsa-numbers-r-m-six/PROOF.md}{asymmetric truncation (88)},
+GitHub \code{octopus-sios/math-killer}, revision \code{dce8e2a},
+December 2026.
+
+\bibitem{report}
+\emph{Research progress report on the \ET{} additive bases conjecture},
+unpublished Chinese research note, 28 December 2026, Theorem 11,
+pp.~5--6. The four parabolas, the complementary pairs and the
+underlying digit sets are taken from this note.
+
+\bibitem{ruzsa}
+I. Z. Ruzsa, \href{https://doi.org/10.1007/BF01302934}{A just basis}, \emph{Monatsh. Math.} \textbf{109} (1990),
+145--151.
+
+\bibitem{sy}
+C. S\'andor and Q.-H. Yang, \href{https://doi.org/10.4064/aa161227-27-4}{A lower bound of Ruzsa's number related to
+the \ET{} conjecture}, \emph{Acta Arith.} \textbf{180} (2017), 161--169.
+
+\bibitem{sutherland}
+A.~V. Sutherland, \href{https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627}{Schoenfeld's bound for $\psi$ is equivalent to the Riemann hypothesis},
+Lean~4 source, GitHub \code{AndrewVSutherland/schoenfeld-rh-lean},
+revision \code{0e52d7b} (2026), module \code{SchoenfeldRH.LargeRH}.
+\end{thebibliography}

@@ -1,0 +1,270 @@
+\section{Lifts and restricted carries}\label{sec:carry}
+Count ordered pairs of labelled points above a target residue. Every ordered
+pair of residues in $A$ whose sum is the target has at least one such
+lift, so this gives an upper bound for $r_A$ at that target.
+
+\begin{lemma}\label{lem:rect}
+The initial lift in \eqref{eq:lifts} can be chosen so that
+\[
+ 0\le T<g,\qquad 0\le X-T/g<Q-H/g.
+\]
+Every contributing lift then has $-1\le h\le3$ and $-5\le z\le3$.
+\end{lemma}
+\begin{proof}
+Under the two generators, $X-T/g$ changes by $Q-H/g=m/(pg)>0$ and by
+zero, respectively. Reduce this quantity using the first generator,
+then $T$ using the second. In particular $0\le X<Q+1$.
+For a contributing lift, \eqref{eq:points} gives $0\le X'<32p$
+and $-4<T'<13$. Thus
+\[
+ -3<X'-T'/g=X-T/g+h(Q-H/g)<32p+1.
+\]
+Here $Q-H/g>8p+1$, since $p\ge1324$, $d\le16$, $0<H<5$ and
+$14/3\le g\le5$. This forces $-1\le h\le3$. Substituting into
+$T'=T+hH+zg$ gives the asserted bounds on $z$.
+\end{proof}
+
+Take $e$ to be the nearest integer to $X/p$, so $0\le e\le9$. Write
+\[
+ \sigma=X-ep-hd+z,\qquad X'=p(e+9h)+\sigma.
+\]
+For each of the $45$ possible pairs $(h,z)$ we have
+$|\sigma|\le p/2+3d+5<p$. Use the following four cases, where
+$c$ and $\varepsilon$ are as in Lemma~\ref{lem:roots}.
+\begin{center}\small
+\begin{tabular}{@{}clccc@{}}\toprule
+Case & Condition & $\varepsilon$ & $c$ & Restricted carry if $i\ne j$\\\midrule
+0 & $\sigma>33$ & $e+9h$ & $\sigma$ & none\\
+1 & $0\le\sigma\le33$ & $e+9h$ & $\sigma$ & $q=0$\\
+2 & $-33\le\sigma<0$ & $e+9h-1$ & $p+\sigma$ & $q=1$\\
+3 & $\sigma<-33$ & $e+9h-1$ & $p+\sigma$ & none\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:restricted}
+In cases 1 and 2, for $i\ne j$, at most one root counted with algebraic
+multiplicity can have the restricted carry. A double root must use the
+other carry.
+\end{lemma}
+\begin{proof}
+The restricted carry in case 1 puts both low summands in $[0,\sigma]$.
+In case 2 subtract $p$ from each low summand to put both in $(\sigma,0)$.
+If two roots $x,x'$ use the restricted carry, allowing repetition, the
+sum of the roots of the quadratic in Lemma~\ref{lem:roots} gives
+\begin{equation}\label{eq:vieta}
+ (a_i+a_j)(x+x')-2a_i\sigma\equiv 2a_0 b(i-j)\pmod p .
+\end{equation}
+We used $ia_j-ja_i=(i-j)a_0$. As $x+x'$ varies between $0$ and
+$2\sigma$, the left side varies between $-2a_i\sigma$ and $2a_j\sigma$,
+in either order. Its absolute value is at most $66N\le(p-4)/4$.
+The distance from $(i-j)\lfloor(p+1)/4\rfloor$ to $p\Z$ is at least
+$(p-3)/4$ for $|i-j|\in\{1,2,3\}$, as is seen by considering
+$p\bmod4$. This contradicts \eqref{eq:vieta}.
+\end{proof}
+
+\section{Counting the heights for one root}\label{sec:vertical}
+Fix $i\le j$, a lift, a root and its carry $q$. Put
+\[
+ s=n_q=\#\{a\in E_i:\varepsilon-q-a\in E_j\},\qquad
+ v=|T'-(i+j)\gamma|.
+\]
+Write $[P]$ for the indicator of a proposition $P$. We give an upper
+bound $M_{ij}(s,v)$ for the number of labelled pairs in this order
+with this root. Set $M_{ij}(0,v)=0$ and assume $s\ge1$ in the three
+cases below. If $a$ is the first digit and $y_0$ represents
+$f_i(x_0)$, the centred first height is congruent to
+\[
+       \frac{y_0+x_0/2}{p}+\frac a2-\xi-i\gamma \pmod 1.
+\]
+Thus digits differing by one or three give phases differing by $1/2$
+modulo one. Once the digit and height have been chosen, the first point
+is determined, and so is the second point by subtraction.
+
+\casehead{Two full windows}
+For $j<2$, define
+$w=\min(L_i,L_j,(L_i+L_j)/2-v)$. The intersection of the two
+open constraints on the first height has length $\max(0,w)$.
+The first digits are consecutive and $s\le3$. Use
+\[
+ M_{ij}(s,v)=\sum_{\ell=0}^{3}
+ \big((1+[s=3])[w>\ell]+[s\ge2][w>\ell+1/2]\big).
+\]
+One translate of $\Z$ has at most $\lceil w\rceil$ points when $w>0$.
+Two distinct phases together lie on a grid of step $1/2$.
+For three digits there is one additional translate with the same phase
+as the first. These counts give the formula, since $w\le7/2$.
+
+\casehead{One full window and two ends}
+For $i<2\le j$ the possible sums for the two second digits are disjoint
+as the first digit varies, so $s=1$ whenever it is positive. Use
+\[
+ M_{ij}(1,v)=[v<(L_i+L_2)/2]+[v<1+(L_i-L_2)/2].
+\]
+Each end contributes at most one point. The first inequality is necessary
+for either contribution. The second is necessary for both, by intersecting
+each end with the reflected full window.
+
+\casehead{Two pairs of ends}
+For $2\le i\le j$ we have $s\le2$. If $s=2$ the digits differ by three.
+Translate the two windows to $(0,1)\cup(D,D+1)$ with $D=g-2$,
+and reflect if necessary so the sum to be represented is $D+1+v$.
+Set $\delta=3-D=5-g$ and $\mu=\min(\delta,1/2-\delta)$. Use
+\begin{equation}\label{eq:ends}
+ M_{ij}(s,v)=C_s(v)+\sum_{\ell=0}^{s-1}[\,|v-D|<1-\ell/2\,],
+\end{equation}
+where
+\begin{align*}
+ C_1(v)&=[v<1]+[v<1-\delta],\\
+ C_2(v)&=[v<1]+[v<1-\mu]+[v<1/2]+[v<1/2-\mu].
+\end{align*}
+For opposite ends the possible first heights are in $(v,1)$ and
+$(D+v,D+1)$. Subtracting $D$ from the second interval changes a
+phase $\theta$ to $\theta-D\equiv\theta+\delta\pmod 1$.
+These intervals are empty if $v\ge1$. For $v<1$ the
+count is bounded by the number of points, with multiplicities, that an
+open arc of length $1-v$ can contain from
+\[
+ \{0,\delta\}\quad\text{or}\quad
+ \{0,\delta,1/2,1/2+\delta\}\pmod1,
+\]
+according as $s=1$ or $2$. The successive gaps in the latter list
+alternate between $\delta$ and $1/2-\delta$. The least spans of one
+through four consecutive points are $0,\mu,1/2,1/2+\mu$.
+This proves the bounds $C_s$, including $\delta=0$.
+For equal ends only the two upper ends can contribute, in an interval of
+length $\max(0,1-|v-D|)$. The grid spacing gives the last sum in
+\eqref{eq:ends}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.84\linewidth]{overlap.pdf}
+\caption{The four phases at the illustrative value $g=4.85$. The top numbers give the successive
+gaps. The endpoints 0 and 1 represent the same point on the circle.}
+\end{figure}
+
+\section{A finite certificate for the geometric bound}\label{sec:cert}
+
+\subsection{Combining the roots}
+For each $i\le j$ and carry $q$ define
+\[
+ w_q=(1+[i\ne j])M_{ij}(n_q,v),\qquad U=\max(w_0,w_1).
+\]
+For mixed types the factor two accounts for the reverse order by
+swapping the points. For equal types both orders are already included
+in the roots and digit choices. Let $W_{ij}=2U$ when there is no
+restriction. Otherwise set $W_{ij}=U+w_{q_*}$, where $q_*$ is the
+unrestricted carry.
+
+The contribution of the type pair is at most $N_{ij}W_{ij}/2$.
+For $N_{ij}=2$ this follows from Lemma~\ref{lem:restricted}. When
+$N_{ij}=1$ the root is double and its contribution in the restricted
+case is at most $w_{q_*}\le W_{ij}/2$. Thus by \eqref{eq:roots} the
+following expression bounds the number of pairs at one lift, also when
+both complementary equations have a double root.
+\begin{equation}\label{eq:cost}
+\begin{aligned}
+ \mathcal B_{h,z}={}&W_{00}+W_{01}+W_{13}+W_{22}+W_{23}+W_{33}\\
+ &+\max(W_{02},W_{11})+\max(W_{03},W_{12}).
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[Finite geometry certificate]\label{lem:certificate}
+For either row of \eqref{eq:region}, the sum of \eqref{eq:cost} over the
+$45$ lifts in Lemma~\ref{lem:rect} is at most $60$ for all $0\le T<g$.
+\end{lemma}
+\begin{proof}
+We detail a finite calculation with exact arithmetic. The input data are
+the trees in \code{Geo/Trees.lean}. Their generation need not be trusted.
+A second implementation uses the full arrangement of affine endpoints.
+
+\casehead{Horizontal data}
+For each $e=0,\ldots,9$ and $d=0,\ldots,16$, it suffices to take
+$-100\le r=X-ep\le100$ integral. Indeed $|-hd+z|\le53$, so outside
+this range the cases in Section~\ref{sec:carry} are constant and are
+already represented at an extreme. The vector of cases over the lifts
+is determined by $r-hd+z$. Identical vectors can be tested once.
+
+\casehead{Vertical data}
+Set $t=12T$. Each unit in Section~\ref{sec:vertical} is an indicator of
+an open interval $L<t<R$ with endpoints affine in $(g,\gamma)$.
+Here $\mu=g-9/2$ in A and $\mu=5-g$ in B. For each fixed $\ell$,
+substituting $v=|T'-(i+j)\gamma|$ into the same-end indicator
+in \eqref{eq:ends} gives two disjoint intervals. For example, the first term for a full
+window and two ends has endpoints
+\[
+ 12\big((i+j)\gamma-hH-zg\big)\ \pm\ 6(L_i+L_2).
+\]
+The fixed thresholds in $\min(L_i,L_j)$ for two full windows can be
+handled before forming the intervals. For types $00$ and $01$ all
+thresholds at least $3$ are omitted. For $11$ the last integer threshold
+is $3$ and the last half-integer threshold is $5/2$.
+
+\casehead{The triangle test}
+Let $\Delta$ be a closed triangle in the parameter rectangle. For affine
+functions $a,b$ write $a\prec b$ if $a<b$ at some vertex of $\Delta$,
+and $a\preceq b$ if $a\prec b$ or $a=b$ at all three vertices.
+These symbols denote tests, not an ordering. Discard intervals unless
+$L\prec 12g$ and $0\prec R$. For each remaining left endpoint $v$ and
+also $v=0$, skip $v$ unless $0\preceq v$. Replace each remaining interval
+indicator by
+\begin{equation}\label{eq:optimistic}
+                 [L\preceq v]\,[v\prec R].
+\end{equation}
+For each $v$ compute the resulting upper bounds using the four possible
+cases at each lift, and sum using every horizontal vector.
+
+To prove sufficiency, fix a parameter point $x\in\Delta$ and an admissible
+$t$. Every active interval survives the first discard since
+$L(x)<t<12g$ and $R(x)>t\ge0$. Take the largest left endpoint of
+an active interval at $x$, adjoining zero to the candidates.
+Break ties by maximizing a fixed positive weighted sum of the three
+vertex values. The checker uses the sum of the homogeneous evaluations,
+so each weight is the positive scale of the corresponding vertex.
+Call the chosen affine function $v$. It has
+$0\le v(x)\le t$. For any active interval, $v(x)<R(x)$ implies
+$v\prec R$ by affinity. Also $L(x)\le v(x)$. If $L\prec v$ fails,
+then $L$ is at least $v$ at all vertices, with equality at $x$.
+The tie rule forces equality at all three vertices. The same argument
+applies to the adjoined zero. Thus $v$ is tested and every active
+indicator is retained by \eqref{eq:optimistic}. All operations in the
+bound are nondecreasing in the indicators. This establishes the test
+even at edges, vertices and coincident endpoints.
+
+\casehead{Subdivision and result}
+Start with the two triangles cut out by the rising diagonal of each
+rectangle. Both start at the lower left and end at the upper right.
+The middle vertex is the lower right for the first triangle and the
+upper left for the second. Use homogeneous coordinates $12(1,g,\gamma)$
+in A and $10(1,g,\gamma)$ in B for the initial vertices. In the file,
+$L$ denotes a leaf. A node $S\,i\,u\,v$ with two subtrees first cycles
+the ordered vertices $i$ positions to the left, obtaining $a,b,c$.
+Put $w=(u+1)a+(v+1)b$ without rescaling. The children with vertices
+$a,w,c$ and $w,b,c$ cover the parent since $w$ represents an interior
+point of the edge $ab$. The checker verifies this implication and tests
+each leaf. At the parameters used in the construction it works with the
+integer triple $48p(1,g,\gamma)$ and target $12\cdot48pT$.
+The table gives leaf counts by $e$ and the largest certified sum.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}\toprule
+ &0&1&2&3&4&5&6&7&8&9&Total&Bound\\\midrule
+ A&45&41&9&7&7&28&26&35&24&53&275&60\\
+ B&35&21&12&3&2&26&36&30&5&25&195&60\\\bottomrule
+\end{tabular}
+\end{center}
+The declarations \code{Geo.domainA} and \code{Geo.domainB} in
+\code{Geo/Decisions.lean} verify all tests. The separate program \code{geometry60.py} partitions the
+rectangles by changes of endpoint order. It checks 3,343 polygons and
+208,434 open strips. Its largest sum is also $60$ in each row.
+Indeed, every active strict inequality persists under a sufficiently
+small perturbation into the interior away from the finitely many
+boundaries. This also explains why taking open strips suffices in this
+second check.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+Lemma~\ref{lem:cover} gives the lower bound. By Lemma~\ref{lem:rect},
+every labelled pair occurs at one of the lifts counted in
+Lemma~\ref{lem:certificate}. Passing from labels to distinct residues
+preserves coverage and can only decrease the number of ordered pairs.
+\end{proof}
+

@@ -1,0 +1,11 @@
+Exporting Applications Example -- Ruzsa.uniform_60_set_of_gap Ruzsa.finite_60_set Ruzsa.Example.attained Ruzsa.adjacent_45_of_gap Ruzsa.uniform_60_of_dusart
+bytes 223171604 SHA-256 7d79f007da888fdcd7218fe3bc1b10c548b6b989a4cb7ec566eef88798125284
+25094 theorem records, 58 axiom records, 55 native facts. All targets found.
+Identical SHA-256 to export-core.log
+Rechecking with lean4lean --import
+[anonymous]:thmDecl Ruzsa.Example.instFactPrimeOfNatNat_example._proof_1: lean4lean took 5621
+[anonymous]:thmDecl Ruzsa.Coeffs.of_four._proof_1_6: lean4lean took 1065
+[anonymous]:thmDecl Ruzsa.Coeffs.of_four._proof_1_3: lean4lean took 1442
+[anonymous]:thmDecl Ruzsa.Example.score_vector._proof_1_1: lean4lean took 2084
+checked 33784 declarations
+PASS core lean4lean 83.4 seconds

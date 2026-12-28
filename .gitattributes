@@ -1,0 +1,4 @@
+# The review manifest is defined over the original bytes on all platforms.
+* -text
+*.pdf binary
+*.zip binary

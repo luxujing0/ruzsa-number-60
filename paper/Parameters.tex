@@ -1,0 +1,172 @@
+\section{Choosing the parameters}\label{sec:prime}
+
+We first treat a band of moduli for a single prime. We then join such
+bands and fill the initial gap using both rows of \eqref{eq:region}.
+
+\begin{lemma}\label{lem:band}
+Suppose $p\ge3299$ is an eligible prime and
+\begin{equation}\label{eq:band}
+            4.670\le g_0=\frac{m}{9p^2}\le4.745.
+\end{equation}
+Then there are integers $0\le d\le16$ and $V$ satisfying row A of
+\eqref{eq:region} for some $\gamma$.
+\end{lemma}
+\begin{proof}
+Choose $(a,b)=(4670,4684)$ for $g_0\le4.680$ and $(4680,4749)$
+otherwise. Thus $a\le1000g_0\le b-4$. We claim that the intervals
+\begin{equation}\label{eq:circle}
+  I_d=[1000+(2d+1)b,\,5000+(2d+1)a],\qquad 0\le d\le16,
+\end{equation}
+cover the circle of circumference $18000$ after reduction modulo $18000$.
+For each row, the following translates $I_d-18000k$ in the displayed
+order overlap successively, starting at or below zero and reaching at
+least $18000$. This can be checked by substitution in \eqref{eq:circle}.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+$(a,b)$ & $(d,k)$ in order\\\midrule
+$(4670,4684)$ & $(9,5),(15,8),(0,0),(10,5),(16,8),(1,0)$\\
+$(4680,4749)$ & $(5,3),(11,6),(15,8),(0,0),(6,3),(12,6),(16,8),(1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Put $K=V+1/2$ and $B=9K-m/p$. As $V$ varies in $\Z$, $2000B$
+runs through one class modulo $18000$. Choose $V,d$ such that
+$2000B\in I_d$. We have $0<B<81$ and
+\[
+   g=K/p=g_0+B/(9p),\qquad a\le1000g\le b,
+\]
+since $9/p<0.004$. It follows that
+$(g+1)/2\le H=B-dg\le(g+5)/2$. These are precisely the extrema
+of $(g-1)/2+2\gamma$ for $1/2\le\gamma\le3/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:selection}
+Every integer $m>10^8$ satisfies the hypotheses of
+Proposition~\ref{prop:local}.
+\end{lemma}
+\begin{proof}
+\casehead{Large moduli}
+Let $x=\sqrt{m/(9\cdot4.745)}$. If $x\ge396\,738$, Dusart's
+Proposition~6.8~\cite{dusart} supplies a prime
+\[
+    x<p\le x\left(1+\frac{1}{25\log^2 x}\right)<1.001x.
+\]
+Indeed $\log x>12$. Since $4.670(1.001)^2<4.745$, the prime satisfies
+\eqref{eq:band}. Also $264(\sqrt p+1)\le p-4$ throughout this range.
+The least nonresidue bound in Section~\ref{sec:set} therefore gives
+eligibility.
+
+\casehead{Overlapping bands}
+Sieve through $410\,000$ and retain primes $p\ge3299$ satisfying the
+eligibility test, using Euler's criterion to find the first nonresidue.
+There are $34\,152$ such primes, from $3299$ to $409\,999$.
+For consecutive retained primes $p<q$, the smallest value of
+$4745p^2-4670q^2$ is $176\,593\,275>0$. Thus their bands overlap
+and meet the range just proved. By Lemma~\ref{lem:band} this covers all
+$m\ge\lceil9\cdot4.670\cdot3299^2\rceil=457\,429\,345$.
+
+\casehead{Remaining moduli}
+For each eligible $p\le3400$ and $0\le d\le16$, use the following
+table with odd $j=2V+1$. The last column is obtained by solving
+\eqref{eq:region} for $m$.
+\begin{equation}\label{eq:int}
+\begin{array}{c|cc}
+ &\text{range of }j&\text{range of }m\\ \hline
+\noalign{\vskip 4pt}
+\mathrm A & 28p/3\le j\le19p/2 &
+ \displaystyle\frac{(2Q-1)j-10p}{4}\le m\le\frac{(2Q-1)j-2p}{4}\\[5pt]
+\mathrm B & 48p/5\le j\le10p &
+ \displaystyle\frac{(15Q+5)j-195p}{30}\le m\le\frac{(15Q+5)j-171p}{30}
+\end{array}
+\end{equation}
+Round both endpoints inward. Keep the $2\,375\,491$ nonempty integer
+intervals intersecting $[100\,000\,001,457\,429\,345]$. Sort by left
+endpoint and set $u=10^8$. At each interval $[l,r]$ check $l\le u+1$
+and replace $u$ by $\max(u,r)$. This succeeds with final value
+$457\,435\,927$. The program \code{parameters60.py} performs these two
+finite checks. It also gives an alternative circle check with 75 narrower
+bands.
+\end{proof}
+
+\section{Moduli up to one hundred million}\label{sec:small}
+
+We give explicit finite witnesses, independently of the geometric
+estimate. All numerical tests in this section can be reproduced by
+\code{bridge60.cpp}. The interval data used below are contained in that
+file and in the supplementary table \code{bridge60.txt}.
+
+\begin{lemma}\label{lem:small}
+For $1\le m\le10^8$ one has $R_m\le60$.
+\end{lemma}
+\begin{proof}
+\casehead{Initial segment}
+For $1\le m\le4549$ take the integers $0,\ldots,\min(m,36)-1$
+together with the terms $36j-\lfloor j^2/80\rfloor$, $j=1,2,\ldots$,
+stopping before the first term at least $m$. Direct counting of ordered
+pairs modulo $m$ verifies positivity everywhere and a maximum of $56$
+over this range. This adapts the interval and perturbed progression of
+Ding, Sun and Zhao~\cite[Section~2]{dsz}, with different constants.
+
+\casehead{Sets of integers}
+For each subsequent row $(p,U,b,s)$ put $P=9p^2$, $u=(9p-1)/2$.
+The rows satisfy $3P\le U\le4P$. Choose the least positive integer
+$a$ with $a+3\le p/2$ and $\chi(a(a+1)(a+2)(a+3))=-1$. The check
+finds such an $a$ in every row. Reverse the four consecutive coefficients
+if needed, as in Section~\ref{sec:set}. With $[\,\cdot\,]_p$ denoting
+the least nonnegative residue, take all integers $w$ such that
+\[
+ w\equiv u\bigl(x+pe+9p[(x-bi)^2/a_i]_p\bigr)+s\pmod P,
+ \qquad 0\le x<p,\quad e\in E_i-2,
+\]
+for some $0\le i\le3$, subject for that type to
+\begin{gather*}
+ |8w-1|<W_i,\qquad
+ (W_0,W_1,W_2,W_3)=(4(U-P),4P+2U,12P,12P),\\
+ |8w-1|>4P\quad\text{if }i\ge2.
+\end{gather*}
+Translate the union by $\lfloor3P/2\rfloor$ and remove duplicates.
+This gives a set $C\subset[0,3P)$. Count its ordinary ordered sums
+$r(t)$ on $0\le t<6P$. Each unordered pair has weight two off the
+diagonal and one on it. For each $t$, $r(t)\le|C|$ since the first
+entry determines the second. The check $|C|<65536$ thus suffices for
+using 16-bit unsigned counters.
+
+\casehead{Direct reduction}
+For $4550\le m\le36963$ set $b=0$. The first interval starts at $4550$,
+each interval ends at $U$ and the next starts at $U+1$. The ten triples
+$(p,U,s)$ are
+\[
+\begin{gathered}
+(13,6084,76),(17,7803,0),(17,10404,975),(19,12996,0),\\
+(23,15711,0),(23,19044,0),(29,24000,0),(29,24977,0),\\
+(31,30271,1189),(37,36963,154).
+\end{gathered}
+\]
+For every $m$ in the interval, sum $r(t)$ over each class modulo $m$.
+The results lie in $[1,60]$. Passing to the set of distinct residues of
+$C$ preserves positivity and cannot increase any count.
+
+\casehead{Longer intervals}
+Start at $U=10^8$. For each of the 157 successive triples $(p,b,c)$ in
+the \code{windows} array of \code{bridge60.cpp} set $s=c-p$. The last
+column of \code{bridge60.txt} gives $s$ directly.
+Check $\max r\le60$ and a run of at
+least $U$ consecutive positive counts. Let $S_j=\{t:r(t)\ge j\}$ and put
+\[
+ B=\max\bigl(\{3P\}\cup
+ \{\max S_j-\min S_{61-j}:1\le j\le60,\ S_j,S_{61-j}\ne\varnothing\}\bigr).
+\]
+The run covers every residue for $B<m\le U$. At most two indices of the
+support lie in one class because $2m>6P$. If two counts in a class sum
+to at least $61$, take $j$ equal to the count at the larger index.
+The difference of the indices is $m\le B$, a contradiction. Again one
+may pass to distinct residues. Check $B<U$ and replace $U$ by $B$ at
+each step. After the last row $U=36963$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:small} up to $10^8$ and combine
+Lemma~\ref{lem:selection} with Proposition~\ref{prop:local} above $10^8$.
+\end{proof}

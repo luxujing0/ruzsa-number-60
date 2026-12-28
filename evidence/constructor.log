@@ -1,0 +1,11 @@
+PASS direct counts for m=1,...,80
+PASS direct counts 4549 168 2 40
+PASS direct counts 4550 334 4 56
+PASS direct counts 6084 334 4 56
+PASS direct counts 6085 360 4 48
+PASS direct counts 36963 794 2 46
+PASS direct counts 36964 895 4 54
+PASS 334 row endpoint lookups
+PASS 28 parameter checks, including above the finite cutoff
+PASS constructor reproduces 18 set sizes and 36 extremal counts
+PASS 44969 distinct residues, 30 off-diagonal unordered pairs, 60 ordered pairs

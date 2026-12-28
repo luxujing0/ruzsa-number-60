@@ -1,0 +1,10 @@
+Exporting Dusart -- Ruzsa.uniform_60_of_checks Ruzsa.finite_60_of_checks Ruzsa.uniform_60_of_checks_and_dusart
+bytes 220650959 SHA-256 df00d87d8e99bf90be8e042b1c419a74175c7fc30d426a24456fad617bb6bd24
+24904 theorem records, 3 axiom records, 0 native facts. All targets found.
+Identical SHA-256 to export-logic.log
+Rechecking with lean4lean --import
+[anonymous]:thmDecl _private.Init.Data.Array.Extract.0.Array.extract_append._proof_1_1: lean4lean took 1023
+[anonymous]:thmDecl Ruzsa.Coeffs.of_four._proof_1_6: lean4lean took 1083
+[anonymous]:thmDecl Ruzsa.Coeffs.of_four._proof_1_3: lean4lean took 1543
+checked 33510 declarations
+PASS logic lean4lean 81.6 seconds

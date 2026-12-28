@@ -1,0 +1,9 @@
+Exporting Example -- Ruzsa.Example.lower Ruzsa.Example.upper Ruzsa.Example.attained Ruzsa.Example.score_vector
+bytes 87896522 SHA-256 43bff8045cdde9c22c9e6071dc8ba37fa092a6cd27d7686c654456dfe1286ee2
+10961 theorem records, 3 axiom records, 0 native facts. All targets found.
+Identical SHA-256 to export-example.log
+Rechecking with lean4lean --import
+[anonymous]:thmDecl Ruzsa.Example.instFactPrimeOfNatNat_example._proof_1: lean4lean took 3488
+[anonymous]:thmDecl Ruzsa.Example.score_vector._proof_1_1: lean4lean took 1283
+checked 15809 declarations
+PASS example lean4lean 28.6 seconds

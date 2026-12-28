@@ -1,0 +1,6 @@
+Exporting Uniform -- Ruzsa.uniform_60 Ruzsa.number_le_60 Ruzsa.adjacent_45
+bytes 5256525271 SHA-256 45108eb06a3b56396c40809f6d9ef94fecf443308ab835502a30536d81e7fa82
+169560 theorem records, 58 axiom records, 55 native facts. All targets found.
+Rechecking with leanchecker-paranoid --from-export
+Lean default kernel accepts the solution
+PASS full leanchecker-paranoid 3780.0 seconds

@@ -1,0 +1,6 @@
+Exporting Comparison -- Ruzsa.adjacent_comparison Ruzsa.adjacent_of_uniform
+bytes 21845165 SHA-256 d656e693f80ef32f567ed7a519fc6023609041a386803f1cf7d31cb755cc2f29
+2977 theorem records, 3 axiom records, 0 native facts. All targets found.
+Rechecking with leanchecker-paranoid --from-export
+Lean default kernel accepts the solution
+PASS comparison leanchecker-paranoid 6.7 seconds

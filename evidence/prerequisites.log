@@ -1,0 +1,3 @@
+PASS 873 pinned Lean modules and accompanying attribution files
+Modules 873 critical path 55 roots 34
+critical starting set [(55, 'Lib.General.LinearAlgebra.Base'), (23, 'PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Complex.LogBounds'), (23, 'PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Norm'), (21, 'PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorSupport')]

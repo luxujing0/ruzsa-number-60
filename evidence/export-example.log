@@ -1,0 +1,6 @@
+Exporting Example -- Ruzsa.Example.lower Ruzsa.Example.upper Ruzsa.Example.attained Ruzsa.Example.score_vector
+bytes 87896522 SHA-256 43bff8045cdde9c22c9e6071dc8ba37fa092a6cd27d7686c654456dfe1286ee2
+10961 theorem records, 3 axiom records, 0 native facts. All targets found.
+Rechecking with leanchecker-paranoid --from-export
+Lean default kernel accepts the solution
+PASS example leanchecker-paranoid 46.5 seconds

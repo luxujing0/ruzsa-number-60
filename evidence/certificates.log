@@ -1,0 +1,24 @@
+Bridge: 167 contiguous rows, inverses and shifts checked, 157 monotone tables
+Middle 87443 checked through 457432496
+Primes 1542 checked through 11254161847105852586
+A 0 leaves 45 endpoint tests 1541 peak 60
+A 1 leaves 41 endpoint tests 1440 peak 60
+A 2 leaves 9 endpoint tests 252 peak 60
+A 3 leaves 7 endpoint tests 199 peak 60
+A 4 leaves 7 endpoint tests 216 peak 60
+A 5 leaves 28 endpoint tests 958 peak 60
+A 6 leaves 26 endpoint tests 740 peak 60
+A 7 leaves 35 endpoint tests 967 peak 60
+A 8 leaves 24 endpoint tests 703 peak 60
+A 9 leaves 53 endpoint tests 1897 peak 60
+B 0 leaves 35 endpoint tests 1405 peak 60
+B 1 leaves 21 endpoint tests 929 peak 60
+B 2 leaves 12 endpoint tests 444 peak 60
+B 3 leaves 3 endpoint tests 111 peak 60
+B 4 leaves 2 endpoint tests 74 peak 60
+B 5 leaves 26 endpoint tests 1061 peak 60
+B 6 leaves 36 endpoint tests 1176 peak 60
+B 7 leaves 30 endpoint tests 914 peak 60
+B 8 leaves 5 endpoint tests 168 peak 60
+B 9 leaves 25 endpoint tests 1038 peak 60
+PASS

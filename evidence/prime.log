@@ -1,0 +1,13 @@
+Modules 873 critical path 55 roots 34
+critical starting set [(55, 'Lib.General.LinearAlgebra.Base'), (23, 'PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Complex.LogBounds'), (23, 'PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Norm'), (21, 'PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorSupport')]
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+resume 873 pending 0 max jobs 1
+built 873 errors [] unresolved 0
+
+Upstream modules: 873 warnings: 298
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchoenfeldRH.schoenfeld_large_of_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.interval_from_schoenfeld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.Params.primeGap435' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: 873 upstream receipts and four standard axiom reports

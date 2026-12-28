@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: Please cite the preprint below when referring to the mathematical result.
+title: Erdős–Turán in Finite Cyclic Groups — A Uniform Upper Bound of 60 for Ruzsa Numbers
+type: software
+version: 1.0.0
+authors:
+- given-names: Xujing
+  family-names: Lu
+repository-code: https://github.com/luxujing0/ruzsa-number-60
+url: https://github.com/luxujing0/ruzsa-number-60/releases/tag/v1.0.0
+keywords:
+- additive number theory
+- cyclic groups
+- Ruzsa numbers
+- Erdős–Turán
+- Lean 4
+preferred-citation:
+  type: unpublished
+  authors:
+  - given-names: Xujing
+    family-names: Lu
+  title: Erdős–Turán in Finite Cyclic Groups — A Uniform Upper Bound of 60 for Ruzsa Numbers
+  year: 2026
+  version: 1.0.0
+  url: https://github.com/luxujing0/ruzsa-number-60/releases/tag/v1.0.0
+  notes: Research preprint with a Lean 4 formalization and independent arithmetic checks.
