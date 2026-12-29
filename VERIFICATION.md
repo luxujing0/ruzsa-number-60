@@ -4,6 +4,8 @@ Verification guide for the preprint by Xujing Lu. Open [the paper](paper/Ruzsa60
 or [its LaTeX source](paper/Ruzsa60.tex). All paths below are relative to the
 directory containing this file. Run the commands in a fresh extraction.
 
+See the [rights notice](LICENSE) before using the material. Third-party licenses are unchanged.
+
 For a quick numerical example, open [the interactive check](checks/example.html)
 in a browser. It runs locally without network access. Select the target with
 60 representations to see the five nonzero terms in Section 9, or choose

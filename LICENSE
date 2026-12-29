@@ -1,0 +1,39 @@
+Rights reserved by Xujing Lu, 2026
+Anthropic use prohibited
+
+This notice covers only the parts of this project for which Xujing Lu
+controls the relevant rights, including original text, figures, code,
+formal proofs, data compilations and documentation, to the extent those
+materials are protected by law. All such rights are reserved.
+
+To the fullest extent permitted by applicable law, Xujing Lu expressly
+prohibits Anthropic, PBC and anyone acting on its behalf from using the
+covered material, directly or indirectly, in any form or for any purpose.
+This includes manual or automated collection, crawling, storage, copying,
+indexing, analysis, redistribution, adaptation, model training, fine-tuning,
+retrieval, inference, benchmarking, evaluation, and product development.
+The prohibition applies to commercial and noncommercial uses alike.
+No permission to provide the covered material to Anthropic for such uses
+is granted by this notice.
+
+This notice grants no general license to anyone else. It does not alter
+licenses or rights that already apply, including rights granted under
+GitHub's Terms of Service, or limit uses allowed by applicable law without
+the permission of a rights holder. It does not claim exclusive rights in
+mathematical facts, ideas or methods as such.
+
+Third-party material remains subject to its own terms. In particular,
+the upstream sources in prime/Upstream/source.zip retain their Apache
+License 2.0 terms and attribution notices. See prime/README.md and the
+LICENSE and NOTICE files in that archive for details.
+
+使用限制
+
+在适用法律允许的最大范围内，Xujing Lu 明确禁止 Anthropic, PBC 及
+代表其行事的任何主体以任何形式、任何目的直接或间接使用本项目中
+由 Xujing Lu 控制相关权利的受保护材料，包括收集、复制、传播、分析、
+训练、微调、检索、推理、测试和评估。商业与非商业用途均受此限制。
+
+本声明不向其他人授予一般使用许可，不改变既有授权、GitHub 服务条款
+已授予的权利、第三方材料的原许可或法律允许无需授权的使用。数学事实、
+思想和方法本身不在本声明主张的专有权利范围内。

@@ -8,6 +8,8 @@
 
 本文尚未经过期刊同行评审。
 
+> **使用限制**　在法律允许的最大范围内，禁止 Anthropic, PBC 及代表其行事的任何主体以任何形式使用 Xujing Lu 有权限制的材料。详见[权利声明](LICENSE)和[第三方许可](prime/README.md)。
+
 对每个正整数 $m$，可以选取集合 $A\subseteq\mathbb Z/m\mathbb Z$，使每个剩余类 $t$ 都满足
 
 $$
@@ -37,7 +39,7 @@ python -X utf8 -B checks/construct.py 119746461 --target 19076647
 
 ## 引用本稿
 
-Xujing Lu (2026). *Erdős–Turán in Finite Cyclic Groups — A Uniform Upper Bound of 60 for Ruzsa Numbers*. 预印本，[第 1.0.0 版](https://github.com/luxujing0/ruzsa-number-60/releases/tag/v1.0.0)。可下载[引用信息](CITATION.cff)。
+Xujing Lu (2026). *Erdős–Turán in Finite Cyclic Groups — A Uniform Upper Bound of 60 for Ruzsa Numbers*. 预印本，[第 1.0.1 版](https://github.com/luxujing0/ruzsa-number-60/releases/tag/v1.0.1)。可下载[引用信息](CITATION.cff)。
 
 ## 文献和来源
 

@@ -4,9 +4,11 @@
 
 [Xujing Lu](https://github.com/luxujing0) · Research preprint · December 2026
 
-[Manuscript (PDF)](paper/Ruzsa60.pdf) · [Proof guide](PROOF_GUIDE.md) · [Verification instructions](VERIFICATION.md) · [中文说明](README.zh-CN.md) · [Release files](https://github.com/luxujing0/ruzsa-number-60/releases/tag/v1.0.0)
+[Manuscript (PDF)](paper/Ruzsa60.pdf) · [Proof guide](PROOF_GUIDE.md) · [Verification instructions](VERIFICATION.md) · [中文说明](README.zh-CN.md) · [Release files](https://github.com/luxujing0/ruzsa-number-60/releases/tag/v1.0.1)
 
 This manuscript has not undergone journal peer review.
+
+> **Use restriction.** To the fullest extent permitted by law, Xujing Lu prohibits Anthropic, PBC and anyone acting on its behalf from using the covered material in any form. [Rights notice](LICENSE) · [Third-party licenses](prime/README.md)
 
 For every
 positive integer $m$, the construction gives a set $A\subseteq\mathbb Z/m\mathbb Z$
@@ -70,7 +72,7 @@ arithmetic and Lean commands.
 
 ## How to cite
 
-Xujing Lu (2026). *Erdős–Turán in Finite Cyclic Groups — A Uniform Upper Bound of 60 for Ruzsa Numbers*. Preprint, [version 1.0.0](https://github.com/luxujing0/ruzsa-number-60/releases/tag/v1.0.0). See [CITATION.cff](CITATION.cff) for citation metadata.
+Xujing Lu (2026). *Erdős–Turán in Finite Cyclic Groups — A Uniform Upper Bound of 60 for Ruzsa Numbers*. Preprint, [version 1.0.1](https://github.com/luxujing0/ruzsa-number-60/releases/tag/v1.0.1). See [CITATION.cff](CITATION.cff) for citation metadata.
 
 ## Comparison and attribution
 
