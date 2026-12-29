@@ -15,7 +15,7 @@ positive integer $m$, the construction gives a set $A\subseteq\mathbb Z/m\mathbb
 such that
 
 $$
-1 \leq \#\{(a,b)\in A^2 : a+b=t\} \leq 60
+1 \leq \lvert \lbrace (a,b) \in A^2 : a+b=t \rbrace \rvert \leq 60
 \quad\text{for every } t\in\mathbb Z/m\mathbb Z .
 $$
 

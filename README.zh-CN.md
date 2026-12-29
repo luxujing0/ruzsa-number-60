@@ -13,7 +13,7 @@
 对每个正整数 $m$，可以选取集合 $A\subseteq\mathbb Z/m\mathbb Z$，使每个剩余类 $t$ 都满足
 
 $$
-1\leq \#\{(a,b)\in A^2:a+b=t\}\leq 60.
+1 \leq \lvert \lbrace (a,b) \in A^2 : a+b=t \rbrace \rvert \leq 60.
 $$
 
 当两个加数不同时，交换次序另算一次。两个加数相同时只算一次。令 $R_m$ 为所有可行集合的最大表示数的最小值，则 $R_m\leq60$，并且 $|R_{m+1}-R_m|\leq45$。
